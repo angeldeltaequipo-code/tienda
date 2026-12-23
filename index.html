@@ -34,7 +34,19 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #95bf47;outline-offset
 .err{color:#b42318;font-size:14px;margin:0;min-height:1em}
 #done{display:none;gap:12px}
 #done h3{margin:0;font-size:22px}
-.mock{background:#fff;color:#141414;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:rotate(1.5deg)}
+.mock{background:#fff;color:#141414;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-12deg)) rotate(1deg);transition:transform .3s ease-out;will-change:transform}
+.stage{perspective:1400px}
+.float{animation:okfloat 6s ease-in-out infinite}
+@keyframes okfloat{50%{transform:translateY(-10px)}}
+.mock.out{animation:okout .32s ease-in forwards}
+.mock.in{animation:okin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes okout{to{transform:rotateX(5deg) rotateY(85deg) scale(.92);opacity:.3}}
+@keyframes okin{from{transform:rotateX(5deg) rotateY(-85deg) scale(.92);opacity:.3}}
+.mock.in .p{animation:okpop .5s cubic-bezier(.2,.8,.2,1) backwards}.mock.in .p:nth-child(2){animation-delay:.08s}.mock.in .p:nth-child(3){animation-delay:.16s}
+@keyframes okpop{from{transform:translateY(14px) scale(.96);opacity:0}}
+.prog{height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;margin:-4px 0 4px}.prog i{display:block;height:100%;width:100%;background:#95bf47;transform-origin:left;animation:okprog 3.8s linear}
+.prog.paused i{animation-play-state:paused}.prog.off{visibility:hidden}
+@keyframes okprog{from{transform:scaleX(0)}}
 .bar{display:flex;gap:6px;padding:10px 14px;background:#f2f2f2;align-items:center}
 .bar i{width:10px;height:10px;border-radius:50%;background:#d5d5d5;display:block}
 .bar b{flex:1;margin-left:8px;background:#fff;border-radius:6px;font-size:12px;font-weight:400;padding:4px 10px;color:#777}
@@ -74,9 +86,9 @@ h2{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 18px}
 .mock .banner{background:var(--m1);transition:background .3s}
 .mock .tag{background:var(--m2)}
 .p img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#f4f4f4}
-@media(prefers-reduced-motion:reduce){.mock .banner{transition:none}}
+@media(prefers-reduced-motion:reduce){.mock .banner{transition:none}.float,.mock.in,.mock.out,.mock.in .p{animation:none}.prog{display:none}}
 footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{transform:none}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{--rx:4deg;--ry:-7deg}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.badge{display:none}}
 </style>
 </head>
@@ -126,6 +138,8 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       <button type="button" data-s="cafe" aria-pressed="false">Café y gourmet</button>
       <button type="button" data-s="tech" aria-pressed="false">Tech</button>
     </div>
+    <div class="prog" id="prog" aria-hidden="true"><i></i></div>
+    <div class="stage"><div class="float">
     <div class="mock" id="mock" aria-hidden="true">
       <div class="bar"><i></i><i></i><i></i><b>tu-tienda.myshopify.com</b></div>
       <div class="shop">
@@ -134,6 +148,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
         <div class="grid" id="mgrid"></div>
       </div>
     </div>
+    </div></div>
   </div>
 </div></div>
 
@@ -189,8 +204,33 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       esc(n) + '<br><b>' + esc(p) + '</b>' + (o ? '<s>' + esc(o) + '</s>' : '') + '</div>').join("");
     document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === k)));
   }
-  document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (b) pintar(b.dataset.s); });
-  pintar("beauty");
+  const ORD = ["beauty", "moda", "cafe", "tech"], RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mk = document.getElementById("mock"), pg = document.getElementById("prog");
+  let auto = true, timer = null, busy = false;
+  Object.values(STY).forEach(s => s.items.forEach(i => { if (i[0] === "img") { const im = new Image(); im.src = i[1]; } }));
+  function cambiar(k) {
+    if (RM) { pintar(k); return; }
+    if (busy) { setTimeout(() => cambiar(k), 340); return; } busy = true;
+    mk.classList.remove("in"); mk.classList.add("out");
+    setTimeout(() => { pintar(k); mk.classList.remove("out"); void mk.offsetWidth; mk.classList.add("in"); busy = false; }, 320);
+  }
+  function reiniciarBarra() { const i = pg.querySelector("i"); i.style.animation = "none"; void i.offsetWidth; i.style.animation = ""; }
+  function siguiente() { cambiar(ORD[(ORD.indexOf(estilo) + 1) % ORD.length]); reiniciarBarra(); }
+  function iniciar() { clearInterval(timer); if (auto) timer = setInterval(siguiente, 3800); }
+  document.getElementById("chips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    auto = false; clearInterval(timer); pg.classList.add("off");
+    if (b.dataset.s !== estilo) cambiar(b.dataset.s);
+  });
+  const stage = mk.parentNode.parentNode;
+  stage.addEventListener("pointerenter", () => { if (auto) { clearInterval(timer); pg.classList.add("paused"); } });
+  stage.addEventListener("pointerleave", () => { mk.style.removeProperty("--rx"); mk.style.removeProperty("--ry"); if (auto) { pg.classList.remove("paused"); reiniciarBarra(); iniciar(); } });
+  stage.addEventListener("pointermove", e => {
+    if (RM || e.pointerType !== "mouse") return;
+    const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    mk.style.setProperty("--ry", (x * 22 - 4).toFixed(1) + "deg"); mk.style.setProperty("--rx", (-y * 14 + 3).toFixed(1) + "deg");
+  });
+  pintar("beauty"); iniciar();
   const $ = id => document.getElementById(id);
   const f = $("f");
   f.addEventListener("submit", async e => {
