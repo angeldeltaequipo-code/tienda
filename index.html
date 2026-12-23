@@ -87,6 +87,14 @@ h2{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 18px}
 .mock .tag{background:var(--m2)}
 .p img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#f4f4f4}
 @media(prefers-reduced-motion:reduce){.mock .banner{transition:none}.float,.mock.in,.mock.out,.mock.in .p{animation:none}.prog{display:none}}
+
+.muestras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.muestras figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.08);transition:transform .25s}
+.muestras figure:hover{transform:translateY(-4px)}
+.muestras img{display:block;width:100%;height:auto;aspect-ratio:360/350;object-fit:cover;object-position:top}
+.muestras figcaption{padding:10px 12px;font-size:14px;color:#141414}.muestras figcaption b{display:block}.muestras figcaption span{color:#666;font-size:13px}
+.sub{color:var(--mute);margin:-8px 0 18px}
+@media(max-width:860px){.muestras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{--rx:4deg;--ry:-7deg}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.badge{display:none}}
@@ -151,6 +159,17 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     </div></div>
   </div>
 </div></div>
+
+<section><div class="wrap">
+  <h2>Así quedan las tiendas</h2>
+  <p class="sub">Capturas reales de tiendas que creé como Shopify Partner, con productos de ejemplo. La tuya sale con el estilo que elijas.</p>
+  <div class="muestras">
+    <figure><img src="muestras/beauty.webp" alt="Tienda estilo Beauty con sérum en portada" loading="lazy" width="360" height="350"><figcaption><b>Beauty</b><span>Tonos rosados, rutina de cuidado</span></figcaption></figure>
+    <figure><img src="muestras/moda.webp" alt="Tienda estilo Moda con chaqueta bomber en portada" loading="lazy" width="360" height="350"><figcaption><b>Moda</b><span>Rojo vino, colección destacada</span></figcaption></figure>
+    <figure><img src="muestras/cafe.webp" alt="Tienda estilo Café y gourmet con café de origen en portada" loading="lazy" width="360" height="350"><figcaption><b>Café y gourmet</b><span>Tonos tierra, café de origen</span></figcaption></figure>
+    <figure><img src="muestras/tech.webp" alt="Tienda estilo Tech con audífonos en portada" loading="lazy" width="360" height="350"><figcaption><b>Tech</b><span>Azul, accesorios y gadgets</span></figcaption></figure>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <h2>Así funciona</h2>
