@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea tu tienda Shopify gratis</title>
+<meta name="description" content="Te creo tu tienda Shopify sin costo y te la transfiero. Shopify te envía el acceso a tu correo. Solo pagas tu plan cuando decidas lanzar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a14);--ink:light-dark(#141414,#f1f4f2);--mute:light-dark(#555,#a9b3b0);--deep:#08402d;--acc:#b8f26b;--accInk:#08402d;--pale:light-dark(#edf7ef,#12251c);--line:light-dark(#dbe8df,#22382c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+.logo{font-weight:800;font-size:18px}.logo span{color:#1f9d5c}
+.badge{font-size:13px;color:var(--mute)}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:32px 36px}
+h1{font-size:clamp(28px,3.8vw,42px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.lead{font-size:16px;color:#d3eadc;max-width:34em;margin:0 0 16px}
+form{background:#fff;color:#141414;border-radius:14px;padding:16px;display:grid;gap:10px;max-width:520px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{font-size:13px;font-weight:600;display:grid;gap:4px}
+input,select{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #cfd8d6;border-radius:10px;background:#fff;color:#141414;width:100%}
+input:focus,select:focus{outline:3px solid #b8f26b;border-color:#1f9d5c}
+button,.btn{font:inherit;font-weight:800;font-size:17px;background:var(--acc);color:var(--accInk);border:0;border-radius:10px;padding:13px 16px;cursor:pointer;text-align:center;text-decoration:none;display:block;min-height:48px}
+button:focus-visible,.btn:focus-visible{outline:3px solid #141414;outline-offset:2px}
+.btn.alt{background:var(--deep);color:#fff}
+.fine{font-size:13px;color:#555;margin:0}
+.err{color:#b42318;font-size:14px;margin:0;min-height:1em}
+#done{display:none;gap:12px}
+#done h3{margin:0;font-size:22px}
+.mock{background:#fff;color:#141414;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:rotate(1.5deg)}
+.bar{display:flex;gap:6px;padding:10px 14px;background:#f2f2f2;align-items:center}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d5d5d5;display:block}
+.bar b{flex:1;margin-left:8px;background:#fff;border-radius:6px;font-size:12px;font-weight:400;padding:4px 10px;color:#777}
+.shop{padding:14px}
+.shop .nav{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:14px}
+.banner{background:#e3f6d3;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.banner strong{font-size:18px;display:block;line-height:1.1}
+.banner small{color:#2f5e3f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.p{border:1px solid #eee;border-radius:10px;padding:8px;font-size:12px}
+.p svg{display:block;width:100%;aspect-ratio:1;border-radius:8px;margin-bottom:6px}
+.p s{color:#999;font-size:11px;margin-left:4px}
+.tag{display:inline-block;background:#1f9d5c;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;margin-top:10px}
+section{padding-block:40px}
+h2{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:var(--pale);border-radius:12px;padding:16px}
+.step b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#b8f26b;font-size:16px;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:17px}.step p{margin:0;color:var(--mute)}
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;padding:0;margin:22px 0 0;list-style:none}
+.inc li{padding:10px 0 0;border-top:2px solid var(--acc);font-size:15px}
+.inc strong{display:block;font-size:15px}
+.inc span{color:var(--mute)}
+.faq .wrap{max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:11px 0}
+.faq summary{font-weight:600;font-size:16px;cursor:pointer;min-height:28px}
+.faq p{color:var(--mute);margin:10px 0 0;max-width:62em}
+.cta{background:var(--acc);color:var(--accInk);text-align:center}
+.cta h2{margin-bottom:12px}
+.cta .btn{display:inline-block;background:var(--deep);color:#fff;margin-top:10px}
+footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{transform:none}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.badge{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">OK<span>Apps</span></div><div class="badge">Angel Lara · Shopify Partner</div></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Tu tienda Shopify, creada por un Shopify Partner. Sin costo.</h1>
+    <p class="lead">Déjame tu correo: creo tu tienda, te la transfiero y Shopify te envía el acceso. Solo pagas tu plan de Shopify cuando decidas lanzar.</p>
+
+    <form id="f" novalidate>
+      <label>Tu correo
+        <input id="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+      </label>
+      <div class="row">
+        <label>Tu nombre
+          <input id="nombre" type="text" autocomplete="given-name" placeholder="Nombre">
+        </label>
+        <label>País
+          <select id="pais">
+            <option>Chile</option><option>México</option><option>Colombia</option><option>Perú</option><option>Argentina</option><option>Ecuador</option><option>España</option><option>Estados Unidos</option><option>Otro</option>
+          </select>
+        </label>
+      </div>
+      <label>¿Qué quieres vender?
+        <input id="vende" type="text" placeholder="Ej.: velas, ropa, café, accesorios">
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit">Quiero mi tienda</button>
+      <p class="fine">Usaré tus datos solo para crear y enviarte tu tienda. Sin spam.</p>
+    </form>
+
+    <div id="done" style="background:#fff;color:#141414;border-radius:16px;padding:20px;max-width:520px">
+      <h3>¡Listo! Tu pedido quedó recibido.</h3>
+      <p class="fine" style="font-size:15px">En las próximas horas te llega un correo de Shopify para aceptar tu tienda. Revisa también spam o promociones: la invitación vence a los 7 días.</p>
+      <a class="btn" id="wa" href="https://wa.me/56922114815">Confirmar por WhatsApp</a>
+      <a class="btn alt" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1j3l3HmYQfLnsTWwauaIT4GgorZmU5q5_HcbAZjCguxvF-y0QwJw0ZtpHoUFhZVOncz-xcV0Xb">Reservar 20 min para dejarla lista</a>
+    </div>
+  </div>
+
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><b>tu-tienda.myshopify.com</b></div>
+    <div class="shop">
+      <div class="nav"><span>Tu Marca</span><span>Inicio · Productos · Contacto</span></div>
+      <div class="banner"><strong>Colección de temporada</strong><small>Envíos a todo el país</small><br><span class="tag">Lleva 2 y ahorra 10%</span></div>
+      <div class="grid">
+        <div class="p"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e9f5e1"/><path d="M32 26l12-6c2 5 10 5 12 0l12 6 10 14-11 6-4-4v38H37V42l-4 4-11-6z" fill="#1f9d5c"/><path d="M44 20c2 5 10 5 12 0" fill="none" stroke="#0b5e36" stroke-width="2"/></svg>Polera básica<br><b>$12.990</b><s>$15.990</s></div>
+        <div class="p"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f6f1e6"/><rect x="30" y="38" width="40" height="44" rx="6" fill="#d9c6a5"/><rect x="30" y="52" width="40" height="16" fill="#08402d"/><text x="50" y="63" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif">SOYA</text><path d="M50 24c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#f2a33a"/><rect x="49" y="34" width="2" height="5" fill="#333"/></svg>Vela de soya<br><b>$9.990</b></div>
+        <div class="p"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#eef3ea"/><path d="M34 22h32l4 10v50H30V32z" fill="#5b3a29"/><rect x="30" y="30" width="40" height="3" fill="#3d2519"/><circle cx="50" cy="56" r="11" fill="#b8f26b"/><ellipse cx="50" cy="56" rx="4" ry="6" fill="#5b3a29"/><path d="M50 50v12" stroke="#b8f26b" stroke-width="1.2"/></svg>Café de grano<br><b>$8.990</b></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Así funciona</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Dejas tu correo</h3><p>Me cuentas qué vendes y desde qué país.</p></div>
+    <div class="step"><b>2</b><h3>Creo tu tienda</h3><p>La armo desde mi cuenta de Shopify Partner, lista para cargar tus productos.</p></div>
+    <div class="step"><b>3</b><h3>Shopify te la entrega</h3><p>Te llega un correo de Shopify para aceptarla; eliges tu plan y queda a tu nombre.</p></div>
+  </div>
+  <ul class="inc">
+    <li><strong>Tienda a tu nombre</strong><span>Transferida a tu correo.</span></li>
+    <li><strong>Diseño listo</strong><span>Portada, producto y carrito.</span></li>
+    <li><strong>Apps para vender más</strong><span>Packs y contra entrega.</span></li>
+    <li><strong>Ayuda en español</strong><span>Llamada de 20 min si quieres.</span></li>
+  </ul>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿De verdad no tiene costo?</summary><p>Crear y transferirte la tienda no tiene costo. Shopify cobra su plan mensual cuando aceptas la tienda y decides lanzar; ese pago es directo a Shopify.</p></details>
+  <details><summary>¿Quién eres?</summary><p>Soy Angel Lara, Shopify Partner y fundador de OK Apps. No soy Shopify: creo tiendas para emprendedores desde mi cuenta de Partner. Shopify me paga una comisión si te quedas en un plan pago, sin costo extra para ti.</p></details>
+  <details><summary>¿Cuánto demora?</summary><p>Normalmente el mismo día hábil. Te llega un correo de Shopify para aceptar la tienda; la invitación vence a los 7 días.</p></details>
+  <details><summary>¿Me garantizas ventas?</summary><p>No. Te entrego una tienda ordenada y lista para recibir pedidos; las ventas dependen de tu producto y de cómo lo muestres.</p></details>
+  <details><summary>¿Las apps que instalas son tuyas?</summary><p>Son apps de terceros de la tienda de apps de Shopify. Soy afiliado de algunas; las uso porque las configuro en todas mis tiendas.</p></details>
+</div></section>
+
+<section class="cta" style="padding-block:28px"><div class="wrap">
+  <h2>Empieza hoy con tu correo</h2>
+  <a class="btn" href="#f">Quiero mi tienda</a>
+</div></section>
+
+<footer><div class="wrap">Angel Lara · OK Apps · Shopify Partner independiente. Shopify es una marca de Shopify Inc.; esta página no es de Shopify. WhatsApp +56 9 2211 4815</div></footer>
+
+<script>
+{
+  // Cuando exista el Google Form: pegar aquí su URL formResponse y los entry IDs.
+  const CFG = {
+    googleForm: "",
+    entries: { email: "", nombre: "", pais: "", vende: "" }
+  };
+  const $ = id => document.getElementById(id);
+  const f = $("f");
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim() };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { $("err").textContent = "Escribe un correo válido."; $("email").focus(); return; }
+    $("err").textContent = "";
+    if (CFG.googleForm) {
+      const body = new URLSearchParams();
+      for (const k in d) if (CFG.entries[k]) body.append(CFG.entries[k], d[k]);
+      try { await fetch(CFG.googleForm, { method: "POST", mode: "no-cors", body }); } catch (x) {}
+    }
+    const msg = "Hola Angel, quiero mi tienda Shopify. Nombre: " + (d.nombre || "-") + ". País: " + d.pais + ". Vendo: " + (d.vende || "-") + ". Correo: " + d.email;
+    $("wa").href = "https://wa.me/56922114815?text=" + encodeURIComponent(msg);
+    f.style.display = "none";
+    $("done").style.display = "grid";
+    try { if (typeof fbq === "function") fbq("track", "Lead"); } catch (x) {}
+    f.reset();
+  });
+}
+</script>
+</body>
+</html>
