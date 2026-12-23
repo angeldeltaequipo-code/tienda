@@ -123,9 +123,9 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     </form>
 
     <div id="done" style="background:#fff;color:#141414;border-radius:16px;padding:20px;max-width:520px">
-      <h3>¡Listo! Tu pedido quedó recibido.</h3>
-      <p class="fine" style="font-size:15px">En las próximas horas te llega un correo de Shopify para aceptar tu tienda. Revisa también spam o promociones: la invitación vence a los 7 días.</p>
-      <a class="btn" id="wa" href="https://wa.me/56922114815">Confirmar por WhatsApp</a>
+      <h3>¡Último paso! Envíame tu pedido por WhatsApp.</h3>
+      <p class="fine" style="font-size:15px">Se abre WhatsApp con tu pedido listo: solo toca enviar. Después te llega un correo de Shopify para aceptar tu tienda (revisa también spam o promociones; la invitación vence a los 7 días).</p>
+      <a class="btn" id="wa" href="https://wa.me/56922114815">Enviar mi pedido por WhatsApp</a>
       <a class="btn alt" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1j3l3HmYQfLnsTWwauaIT4GgorZmU5q5_HcbAZjCguxvF-y0QwJw0ZtpHoUFhZVOncz-xcV0Xb">Reservar 20 min para dejarla lista</a>
     </div>
   </div>
@@ -249,6 +249,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     $("done").style.display = "grid";
     try { if (typeof fbq === "function") fbq("track", "Lead"); } catch (x) {}
     f.reset();
+    if (!CFG.googleForm) setTimeout(() => { location.href = $("wa").href; }, 700);
   });
 }
 </script>
