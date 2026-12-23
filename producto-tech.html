@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audífonos inalámbricos · Volta (tienda de muestra)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#3b5bdb;--pd:#2b44ad;--soft:#e5ebff;--ink:#0f172a;--mute:#5b6475;--line:#dfe5f5;--bg:#fff;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.demo{background:#0f172a;color:#fff;text-align:center;font-size:12px;padding:6px 12px}
+.demo a{color:#c3d0ff}
+.ann{background:var(--p);color:#fff;text-align:center;font-size:12px;letter-spacing:.12em;padding:9px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:"Space Grotesk",sans-serif;font-size:24px}
+nav{display:flex;gap:22px;font-size:13px}
+.icons{display:flex;gap:16px;font-size:13px}
+.crumb{font-size:12px;color:var(--mute);padding:14px 0}
+/* producto */
+.pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;padding-bottom:40px}
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-self:start;position:sticky;top:16px}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;background:var(--soft)}
+.thumbs img.on{border-color:var(--p)}
+.main{border-radius:16px;overflow:hidden;background:var(--soft);aspect-ratio:1}
+.main img{width:100%;height:100%;object-fit:cover;display:block}
+.vendor{font-size:11px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.info h1{font-size:38px;margin:6px 0 8px}
+.sub{color:var(--mute);margin:0 0 14px}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.price b{font-size:24px}
+.price s{color:var(--mute)}
+.save{background:var(--soft);color:var(--pd);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tax{font-size:12px;color:var(--mute);margin:0 0 16px}
+.bul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
+.bul li::before{content:"✓";color:var(--p);font-weight:700;margin-right:8px}
+.timer{display:flex;align-items:center;gap:10px;background:#fff6f9;border:1px dashed var(--p);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.timer b{font-variant-numeric:tabular-nums;color:var(--pd)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;display:flex;justify-content:space-between}
+.lbl small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute)}
+.packs{display:grid;gap:10px;margin-bottom:14px}
+.pack{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;position:relative;background:#fff}
+.pack input{accent-color:var(--p);width:18px;height:18px}
+.pack.on{border-color:var(--p);background:#fff6f9}
+.pack .t{font-weight:700}
+.pack .d{font-size:12px;color:var(--mute)}
+.pack .pr{text-align:right}
+.pack .pr b{display:block}
+.pack .pr s{font-size:12px;color:var(--mute)}
+.tag{position:absolute;top:-10px;right:14px;background:var(--p);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px}
+.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.cod{background:var(--p);color:#fff;margin-bottom:10px}
+.btn.cod small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.btn.cart{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.btn:focus-visible{outline:3px solid #ffb3cc;outline-offset:2px}
+.stock{font-size:13px;margin:12px 0 0;display:flex;align-items:center;gap:8px}
+.stock i{width:8px;height:8px;border-radius:50%;background:#e0a100;display:inline-block}
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0;font-size:12px;text-align:center}
+.deliv div{background:#faf6f8;border-radius:10px;padding:10px 6px}
+.deliv b{display:block;font-size:13px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:11px;text-align:center;color:var(--mute)}
+.trust span{display:block;font-size:20px}
+details.acc{border-bottom:1px solid var(--line);padding:13px 0}
+details.acc summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details.acc summary::after{content:"+";color:var(--p);font-size:18px}
+details.acc[open] summary::after{content:"–"}
+details.acc p{margin:10px 0 0;color:var(--mute)}
+.note{font-size:11px;color:var(--mute);margin-top:6px;font-style:italic}
+/* secciones */
+section{padding:56px 0}
+.soft{background:var(--soft)}
+.c{text-align:center;max-width:680px;margin:0 auto 30px}
+.c h2{font-size:34px;margin-bottom:8px}
+.c p{color:var(--mute);margin:0}
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ben div{background:#fff;border-radius:14px;padding:22px 18px;text-align:center}
+.ben span{font-size:28px}
+.ben h3{font-size:19px;margin:8px 0 6px}
+.ben p{font-size:13px;color:var(--mute);margin:0}
+.iwt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.iwt img{width:100%;border-radius:16px;display:block;aspect-ratio:1;object-fit:cover}
+.iwt h2{font-size:34px;margin-bottom:12px}
+.iwt p{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:14px;padding:22px}
+.steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;margin-bottom:10px}
+.steps h3{font-size:19px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:14px}
+.ing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ing div{background:#fff;border-radius:14px;padding:18px}
+.ing h3{font-size:18px;margin-bottom:4px}
+.ing p{margin:0;font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--ink);color:#fff;font-weight:500}
+thead th.us{background:var(--p)}
+.y{color:var(--ok);font-weight:700}.n{color:#b04a4a}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:28px}
+.guar span{font-size:42px}
+.guar h2{font-size:26px;margin-bottom:4px}
+.guar p{margin:0;color:#d9d9e0}
+.guar a{background:#fff;color:var(--ink);border-radius:10px;padding:12px 18px;text-decoration:none;font-weight:700;white-space:nowrap}
+.rev{border:1.5px dashed var(--p);border-radius:16px;padding:28px;text-align:center;background:#fff}
+.rev h3{font-size:22px;margin-bottom:6px}
+.rev p{color:var(--mute);margin:0 0 14px}
+.rev a{display:inline-block;background:var(--p);color:#fff;border-radius:10px;padding:11px 18px;text-decoration:none;font-weight:700}
+.faq{max-width:780px;margin:0 auto}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
+.card div{padding:12px 14px}
+.card b{display:block}
+.card s{color:var(--mute);font-size:13px;margin-left:6px}
+.card button{margin-top:8px;width:100%;border:1.5px solid var(--p);background:#fff;color:var(--p);border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
+footer{background:var(--ink);color:#d9d9e0;font-size:13px;padding:36px 0}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:none;align-items:center;gap:12px;z-index:9;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.sticky img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.sticky div{flex:1;font-size:13px}
+.sticky .btn{width:auto;padding:12px 18px;font-size:14px}
+.sticky.show{display:flex}
+@media(max-width:900px){.pdp,.iwt{grid-template-columns:minmax(0,1fr);gap:24px}.gal{position:static;grid-template-columns:minmax(0,1fr)}.thumbs{grid-auto-flow:column;order:2;justify-content:start}.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.ing,.rel{grid-template-columns:minmax(0,1fr)}.guar{grid-template-columns:minmax(0,1fr);text-align:center}nav{display:none}footer .wrap{grid-template-columns:minmax(0,1fr)}.info h1{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.pack,.btn{transition:background .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<div class="demo">Tienda de muestra creada por OK Apps. No se procesan compras. <a href="https://tienda.okapps.app/#catalogo">Quiero esta tienda</a></div>
+<div class="ann">ENVÍO A TODO EL PAÍS · LLEVA 2 Y AHORRA 10%</div>
+<header><div class="wrap"><div class="brand">Volta</div><nav><a href="#">Inicio</a><a href="#">Productos</a><a href="#">Colecciones</a><a href="#">Contacto</a></nav><div class="icons"><span>Buscar</span><span>Cuenta</span><span>Carrito (0)</span></div></div></header>
+<div class="wrap">
+<div class="crumb">Inicio / Audio / Audífonos / Audífonos inalámbricos</div>
+<div class="pdp">
+  <div class="gal"><div class="thumbs" id="thumbs"><img class="on" src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/77ca970aa853123c34203a42063ed8ed75c7db65b16a59cadf7a2f43df7fd0c8.png?width=200" alt="Audífonos inalámbricos con estuche" data-big="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/77ca970aa853123c34203a42063ed8ed75c7db65b16a59cadf7a2f43df7fd0c8.png?width=900"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/df61384d09daeefd17a7c8de9568f308ab3f3e710c47cbb079dd58946a59d4ca.png?width=200" alt="Audífonos in-ear" data-big="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/df61384d09daeefd17a7c8de9568f308ab3f3e710c47cbb079dd58946a59d4ca.png?width=900"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/dbd9dddadf06f7ff5bced669243d99904b493308b482f33b899c6a0473fef7e2.png?width=200" alt="Cargador inalámbrico" data-big="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/dbd9dddadf06f7ff5bced669243d99904b493308b482f33b899c6a0473fef7e2.png?width=900"></div><div class="main"><img id="big" src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/77ca970aa853123c34203a42063ed8ed75c7db65b16a59cadf7a2f43df7fd0c8.png?width=900" alt="Audífonos inalámbricos con estuche"></div></div>
+  <div class="info">
+    <div class="vendor">Volta</div><h1>Audífonos inalámbricos</h1><p class="sub">Bluetooth · estuche de carga incluido</p>
+    <div class="price"><b id="pr">$29.990</b><s id="was"></s><span class="save" id="sv" hidden></span></div>
+    <p class="tax">Impuestos incluidos. Envío calculado al pagar.</p>
+    <ul class="bul"><li>Conexión Bluetooth estable</li><li>Estuche que también los carga</li><li>Micrófono para llamadas</li></ul>
+    <div class="timer">⏱ La oferta "Lleva 2" termina el 31 de diciembre · faltan <b id="cd">--</b></div>
+    <p class="lbl">Elige tu pack <small>Packs con Kaching Bundles</small></p>
+    <div class="packs" id="packs">
+      <label class="pack"><input type="radio" name="p" value="1"><div><div class="t">1 unidad</div><div class="d">Para probar</div></div><div class="pr"><b>$29.990</b></div></label>
+      <label class="pack on"><span class="tag">Más elegido</span><input type="radio" name="p" value="2" checked><div><div class="t">2 unidades · ahorra 10%</div><div class="d">$26.991 c/u · uno para ti y otro para regalar</div></div><div class="pr"><b>$53.982</b><s>$59.980</s></div></label>
+      <label class="pack"><input type="radio" name="p" value="3"><div><div class="t">3 unidades · ahorra 15%</div><div class="d">$25.491 c/u · para la familia</div></div><div class="pr"><b>$76.474</b><s>$89.970</s></div></label>
+    </div>
+    <button class="btn cod" type="button">PEDIR Y PAGAR AL RECIBIR<small>Formulario contra entrega en 1 paso · Releasit</small></button>
+    <button class="btn cart" type="button">Agregar al carrito</button>
+    <p class="stock"><i></i> Stock disponible: 12 unidades <small style="color:var(--mute)">(el tema muestra tu inventario real)</small></p>
+    <div class="deliv"><div><b>Hoy</b>Haces tu pedido</div><div><b>Mañana</b>Lo despachamos</div><div><b>2–5 días</b>Llega a tu casa</div></div>
+    <div class="trust"><div><span>🚚</span>Envío a todo el país</div><div><span>💵</span>Pago al recibir</div><div><span>🔒</span>Compra segura</div><div><span>↺</span>Cambios fáciles</div></div>
+    <details class="acc" open><summary>Descripción</summary><p>Audífonos livianos para el día a día: música, llamadas y videos. Se conectan solos al sacarlos del estuche, que además los recarga.</p></details>
+    <details class="acc"><summary>Cómo conectarlos</summary><p>Abre el estuche, activa el Bluetooth de tu teléfono y elige el nombre de los audífonos. La próxima vez se conectan solos.</p></details>
+    <details class="acc"><summary>Envíos y cambios</summary><p>Despachamos en 24 horas hábiles. Puedes pagar al recibir o en línea. Si tu producto llega con algún problema, escríbenos y lo resolvemos.</p></details>
+    <p class="note">Textos y precios de ejemplo. En tu tienda van tus productos, tu información y tus condiciones reales.</p>
+  </div>
+</div></div>
+<section class="soft"><div class="wrap"><div class="c"><h2>Hechos para usarlos todo el día</h2><p>Bloque de beneficios: 4 razones claras para comprar.</p></div><div class="ben"><div><span>🎧</span><h3>Livianos</h3><p>Cómodos por horas.</p></div><div><span>🔋</span><h3>Estuche cargador</h3><p>Más horas de uso fuera de casa.</p></div><div><span>📞</span><h3>Llamadas</h3><p>Micrófono integrado.</p></div><div><span>📱</span><h3>Compatibles</h3><p>iPhone y Android.</p></div></div></div></section>
+<section><div class="wrap iwt"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/df61384d09daeefd17a7c8de9568f308ab3f3e710c47cbb079dd58946a59d4ca.png?width=900" alt="Audífonos in-ear" loading="lazy"><div><h2>Arma tu kit tech</h2><p>Los audífonos se combinan con el cargador inalámbrico de la tienda: un accesorio más en el mismo pedido.</p><p><b>Audífonos + cargador:</b> todo cargado sin cables.</p><a class="btn cod" style="margin-top:16px;max-width:320px" href="#packs">Quiero mi kit</a></div></div></section>
+<section class="soft"><div class="wrap"><div class="c"><h2>Cómo conectarlos</h2><p>Pasos numerados: quitan dudas antes de comprar.</p></div><div class="steps"><div><b>1</b><h3>Abre</h3><p>Abre el estuche cerca de tu teléfono.</p></div><div><b>2</b><h3>Empareja</h3><p>Elige los audífonos en tu Bluetooth.</p></div><div><b>3</b><h3>Listo</h3><p>La próxima vez se conectan solos.</p></div></div></div></section>
+<section><div class="wrap"><div class="c"><h2>Especificaciones</h2><p>En tu tienda va la información real de tu proveedor.</p></div><div class="ing"><div><h3>Conexión</h3><p>Ejemplo: Bluetooth 5.3.</p></div><div><h3>Batería</h3><p>Ejemplo: horas de uso según proveedor.</p></div><div><h3>Incluye</h3><p>Ejemplo: estuche y cable USB-C.</p></div></div></div></section>
+<section class="soft"><div class="wrap"><div class="c"><h2>¿Por qué comprar aquí?</h2><p>Tabla comparativa: tu tienda frente a comprar en cualquier lado.</p></div>
+<table><thead><tr><th></th><th class="us">Volta</th><th>Otras tiendas</th></tr></thead><tbody>
+<tr><td>Pago al recibir</td><td class="y">Sí</td><td class="n">No siempre</td></tr><tr><td>Ahorro por llevar más</td><td class="y">Hasta 15%</td><td class="n">Precio fijo</td></tr><tr><td>Despacho en 24 h hábiles</td><td class="y">Sí</td><td class="n">Variable</td></tr><tr><td>Atención por WhatsApp</td><td class="y">Sí</td><td class="n">Solo correo</td></tr></tbody></table></div></section>
+<section><div class="wrap"><div class="guar"><span>🤝</span><div><h2>Compra con tranquilidad</h2><p>Si tu pedido llega con algún problema, te lo solucionamos. Revisa nuestra política de cambios.</p></div><a href="#">Ver política</a></div></div></section>
+<section class="soft"><div class="wrap"><div class="c"><h2>Opiniones de clientes</h2></div><div class="rev"><h3>Aquí aparecen las reseñas reales de tus compradores</h3><p>Con OK Reviews, cada cliente que compra puede dejar su opinión con foto. No ponemos reseñas inventadas: se llenan solas con las compras reales.</p><a href="https://tienda.okapps.app/#catalogo">Quiero esta tienda</a></div></div></section>
+<section><div class="wrap faq"><div class="c"><h2>Preguntas frecuentes</h2></div>
+<details class="acc"><summary>¿Cuánto demora en llegar?</summary><p>Entre 2 y 5 días hábiles según tu ciudad. Te enviamos el seguimiento por correo o WhatsApp.</p></details>
+<details class="acc"><summary>¿Puedo pagar al recibir?</summary><p>Sí. Eliges "Pedir y pagar al recibir", completas un formulario corto y confirmamos tu pedido por WhatsApp.</p></details>
+<details class="acc"><summary>¿Sirven con mi teléfono?</summary><p>Funcionan con cualquier teléfono con Bluetooth. En tu tienda van los datos reales del proveedor.</p></details>
+<details class="acc"><summary>¿Qué pasa si no me llega bien?</summary><p>Nos escribes con una foto y lo resolvemos con un cambio o devolución según nuestra política.</p></details></div></section>
+<section class="soft"><div class="wrap"><div class="c"><h2>Completa tu kit</h2><p>Productos relacionados para que agreguen uno más al pedido.</p></div><div class="rel"><div class="card"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/df61384d09daeefd17a7c8de9568f308ab3f3e710c47cbb079dd58946a59d4ca.png?width=500" alt="Audífonos in-ear" loading="lazy"><div><b>Audífonos in-ear</b>$19.990<button type="button">Agregar</button></div></div><div class="card"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/dbd9dddadf06f7ff5bced669243d99904b493308b482f33b899c6a0473fef7e2.png?width=500" alt="Cargador inalámbrico" loading="lazy"><div><b>Cargador inalámbrico</b>$12.990<button type="button">Agregar</button></div></div><div class="card"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/77ca970aa853123c34203a42063ed8ed75c7db65b16a59cadf7a2f43df7fd0c8.png?width=500" alt="Audífonos inalámbricos" loading="lazy"><div><b>Audífonos inalámbricos</b>$29.990<s>$34.990</s><button type="button">Agregar</button></div></div></div></div></section>
+<footer><div class="wrap"><div><b>Volta</b>Tienda de muestra creada con OK Theme.</div><div><b>Ayuda</b>Envíos · Cambios · Contacto</div><div><b>¿Quieres esta tienda?</b><a href="https://tienda.okapps.app/#catalogo" style="color:#c3d0ff">Pídela sin costo en tienda.okapps.app</a></div></div></footer>
+<div class="sticky" id="sticky"><img src="https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/77ca970aa853123c34203a42063ed8ed75c7db65b16a59cadf7a2f43df7fd0c8.png?width=120" alt=""><div><b>Audífonos inalámbricos</b><br><span id="spr">$53.982 · 2 unidades</span></div><a class="btn cod" href="#packs" style="margin:0">Pedir ahora</a></div>
+<script>
+{
+  const P={1:["$29.990","","","1 unidad"],2:["$53.982","$59.980","Ahorras $5.998","2 unidades"],3:["$76.474","$89.970","Ahorras $13.496","3 unidades"]};
+  const set=v=>{const p=P[v];document.getElementById("pr").textContent=p[0];document.getElementById("was").textContent=p[1];const sv=document.getElementById("sv");sv.textContent=p[2];sv.hidden=!p[2];document.getElementById("spr").textContent=p[0]+" · "+p[3];document.querySelectorAll(".pack").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));};
+  document.getElementById("packs").addEventListener("change",e=>set(e.target.value));set(2);
+  document.getElementById("thumbs").addEventListener("click",e=>{const t=e.target.closest("img");if(!t)return;document.getElementById("big").src=t.dataset.big;document.getElementById("big").alt=t.alt;document.querySelectorAll("#thumbs img").forEach(i=>i.classList.toggle("on",i===t));});
+  const end=new Date("2026-12-31T23:59:59-03:00").getTime();const cd=document.getElementById("cd");const tick=()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));if(!s){cd.parentNode.textContent="La oferta \"Lleva 2\" terminó";return}const d=Math.floor(s/86400);s%=86400;const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),x=String(s%60).padStart(2,"0");cd.textContent=(d?d+"d ":"")+h+":"+m+":"+x;};tick();setInterval(tick,1000);
+  const st=document.getElementById("sticky"),pk=document.getElementById("packs");
+  new IntersectionObserver(([en])=>st.classList.toggle("show",!en.isIntersecting&&en.boundingClientRect.top<0)).observe(pk);
+}
+</script>
+</body>
+</html>

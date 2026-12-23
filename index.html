@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1714);--ink:light-dark(#141414,#f1f4f2);--mute:light-dark(#555,#a9b3b0);--deep:#004c3f;--acc:#008060;--accInk:#ffffff;--pale:light-dark(#f1f8f5,#0f2a23);--line:light-dark(#dfe8e4,#1f3b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -34,6 +35,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #95bf47;outline-offset
 .err{color:#b42318;font-size:14px;margin:0;min-height:1em}
 #done{display:none;gap:12px}
 #done h3{margin:0;font-size:22px}
+/* store mockup */
 .mock{background:#fff;color:#141414;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-12deg)) rotate(1deg);transition:transform .3s ease-out;will-change:transform}
 .stage{perspective:1400px}
 .float{animation:okfloat 6s ease-in-out infinite}
@@ -94,6 +96,8 @@ h2{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 18px}
 .muestras img{display:block;width:100%;height:auto;aspect-ratio:360/350;object-fit:cover;object-position:top}
 .muestras figcaption{padding:10px 12px;font-size:14px;color:#141414}.muestras figcaption b{display:block}.muestras figcaption span{color:#666;font-size:13px}
 .sub{color:var(--mute);margin:-8px 0 18px}
+.cbt{display:grid;gap:8px;margin-top:10px}.cbt a,.cbt button{font:inherit;font-size:14px;font-weight:700;min-height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:8px}.cbt .ver{border:1.5px solid #008060;color:#004c3f;background:#fff}.cbt .pick{background:#008060;color:#fff;border:0}
+.elegida{background:#e3f1df;color:#004c3f;border-radius:9px;padding:8px 10px;font-size:14px;font-weight:600;margin:0}
 @media(max-width:860px){.muestras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{--rx:4deg;--ry:-7deg}.steps{grid-template-columns:minmax(0,1fr)}}
@@ -125,12 +129,13 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       <label>¿Qué quieres vender?
         <input id="vende" type="text" placeholder="Ej.: velas, ropa, café, accesorios">
       </label>
+      <p class="elegida" id="elegida" hidden></p>
       <p class="err" id="err" role="alert"></p>
       <button type="submit">Quiero mi tienda</button>
       <p class="fine">Usaré tus datos solo para crear y enviarte tu tienda. Sin spam.</p>
     </form>
 
-    <div id="done" style="background:#fff;color:#141414;border-radius:16px;padding:20px;max-width:520px">
+    <div id="done" class="form" style="background:#fff;color:#141414;border-radius:16px;padding:20px;max-width:520px">
       <h3>¡Último paso! Envíame tu pedido por WhatsApp.</h3>
       <p class="fine" style="font-size:15px">Se abre WhatsApp con tu pedido listo: solo toca enviar. Después te llega un correo de Shopify para aceptar tu tienda (revisa también spam o promociones; la invitación vence a los 7 días).</p>
       <a class="btn" id="wa" href="https://wa.me/56922114815">Enviar mi pedido por WhatsApp</a>
@@ -160,15 +165,16 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   </div>
 </div></div>
 
-<section><div class="wrap">
-  <h2>Así quedan las tiendas</h2>
-  <p class="sub">Capturas reales de tiendas que creé como Shopify Partner, con productos de ejemplo. La tuya sale con el estilo que elijas.</p>
+<section id="catalogo"><div class="wrap">
+  <h2>Elige tu tienda lista</h2>
+  <p class="sub">Tiendas ya diseñadas, con página de producto, packs con Kaching Bundles y pedido contra entrega con Releasit. Mira cómo se ve y pide la que te guste.</p>
   <div class="muestras">
-    <figure><img src="muestras/beauty.webp" alt="Tienda estilo Beauty con sérum en portada" loading="lazy" width="360" height="350"><figcaption><b>Beauty</b><span>Tonos rosados, rutina de cuidado</span></figcaption></figure>
-    <figure><img src="muestras/moda.webp" alt="Tienda estilo Moda con chaqueta bomber en portada" loading="lazy" width="360" height="350"><figcaption><b>Moda</b><span>Rojo vino, colección destacada</span></figcaption></figure>
-    <figure><img src="muestras/cafe.webp" alt="Tienda estilo Café y gourmet con café de origen en portada" loading="lazy" width="360" height="350"><figcaption><b>Café y gourmet</b><span>Tonos tierra, café de origen</span></figcaption></figure>
-    <figure><img src="muestras/tech.webp" alt="Tienda estilo Tech con audífonos en portada" loading="lazy" width="360" height="350"><figcaption><b>Tech</b><span>Azul, accesorios y gadgets</span></figcaption></figure>
+    <figure><img src="muestras/beauty.webp" alt="Portada de la tienda Lumière" loading="lazy" width="360" height="350"><figcaption><b>Lumière · Beauty y cuidado de la piel</b><span>Sérum, crema y lip oil · packs 1/2/3 · contra entrega</span><div class="cbt"><a class="ver" href="producto-beauty.html" target="_blank" rel="noopener">Ver página de producto</a><button type="button" class="pick" data-s="beauty" data-t="Lumière">Quiero esta tienda</button></div></figcaption></figure>
+    <figure><img src="muestras/moda.webp" alt="Portada de la tienda Carmín" loading="lazy" width="360" height="350"><figcaption><b>Carmín · Moda mujer</b><span>Chaqueta, vestido y bolso · packs 1/2/3 · contra entrega</span><div class="cbt"><a class="ver" href="producto-moda.html" target="_blank" rel="noopener">Ver página de producto</a><button type="button" class="pick" data-s="moda" data-t="Carmín">Quiero esta tienda</button></div></figcaption></figure>
+    <figure><img src="muestras/cafe.webp" alt="Portada de la tienda Origen" loading="lazy" width="360" height="350"><figcaption><b>Origen · Café y gourmet</b><span>Café de origen y bombones · packs 1/2/3 · contra entrega</span><div class="cbt"><a class="ver" href="producto-cafe.html" target="_blank" rel="noopener">Ver página de producto</a><button type="button" class="pick" data-s="cafe" data-t="Origen">Quiero esta tienda</button></div></figcaption></figure>
+    <figure><img src="muestras/tech.webp" alt="Portada de la tienda Volta" loading="lazy" width="360" height="350"><figcaption><b>Volta · Tech y accesorios</b><span>Audífonos y cargador · packs 1/2/3 · contra entrega</span><div class="cbt"><a class="ver" href="producto-tech.html" target="_blank" rel="noopener">Ver página de producto</a><button type="button" class="pick" data-s="tech" data-t="Volta">Quiero esta tienda</button></div></figcaption></figure>
   </div>
+  <p class="fine" style="color:var(--mute);margin-top:12px">Productos y precios de ejemplo. Antes de entregarla cargamos los productos que vas a vender.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -204,13 +210,13 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
 
 <script>
 {
-  // Cuando exista el Google Form: pegar aquí su URL formResponse y los entry IDs.
+  // Configuración: cuando exista el Google Form, pegar aquí su URL formResponse y los entry IDs.
   const CFG = {
-    googleForm: "",
-    entries: { email: "", nombre: "", pais: "", vende: "", estilo: "" }
+    googleForm: "", // ej: https://docs.google.com/forms/d/e/XXXX/formResponse
+    entries: { email: "", nombre: "", pais: "", vende: "", estilo: "", tienda: "" }
   };
   const STY = {"beauty": {"t": "Rutina glow", "b": "Lumière", "m1": "#fbe3ec", "m2": "#c2185b", "items": [["img", "https://cdn.shopify.com/s/files/1/0831/4794/8256/files/hf_20261031_142708_006051f2-8d8a-4ab7-9488-556cb9ee5f0d.png?width=300", "Glow Renewal Serum", "$34.990", ""], ["img", "https://cdn.shopify.com/s/files/1/0831/4794/8256/files/hf_20261104_123309_3878c739-6cc7-4f2f-82f4-59824596f5d9.png?width=300", "Hydra Glow Cream", "$29.990", ""], ["img", "https://cdn.shopify.com/s/files/1/0831/4794/8256/files/hf_20261104_123312_60154d88-6f36-437d-b6bb-2dc18c9e8daa.png?width=300", "Silk Lip Oil", "$16.990", "$19.990"]]}, "moda": {"t": "Nueva colección", "b": "Carmín", "m1": "#f6e3e3", "m2": "#9b1c2c", "items": [["img", "https://red-apparel-ember.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/b8eda0bf-f419-4db9-9dcb-fbc39a27a4ff/fe82af67b92542bc0fe9b15fa8c60a3599fa0c681407b6514dc3844d5870cb2f.png?width=300", "Bomber satinado", "$49.990", "$59.990"], ["img", "https://red-apparel-ember.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/b8eda0bf-f419-4db9-9dcb-fbc39a27a4ff/f985e051caec909603c3d7bc56f0b75c71b3c582409ce727625cdeb9fec6337b.png?width=300", "Vestido slip", "$34.990", ""], ["img", "https://red-apparel-ember.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/b8eda0bf-f419-4db9-9dcb-fbc39a27a4ff/d5552f4bfd989adf7322ef3a66819b5489a75e87cbeab24a397e30bcfd20b2d3.png?width=300", "Bolso cruzado", "$27.990", ""]]}, "cafe": {"t": "Tostado esta semana", "b": "Origen", "m1": "#f1e4d3", "m2": "#7b4a2d", "items": [["img", "https://coffee-and-treats-radiant.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/86720eb1-2bc3-4a58-a213-1e5263265b0b/9103682aae6ddac257500b1f505a315e08ccd960b3c805d0bec8557550a6d3e5.png?width=300", "Café Etiopía en grano", "$14.990", ""], ["img", "https://coffee-and-treats-radiant.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/86720eb1-2bc3-4a58-a213-1e5263265b0b/299c60319aeddc406408b47417746db9fa4f31a6b6a4db5f5ac1e46d67d09b0a.png?width=300", "Tostado intenso", "$12.990", "$14.990"], ["img", "https://coffee-and-treats-radiant.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/86720eb1-2bc3-4a58-a213-1e5263265b0b/8ffd1a156ab148992fd3411ad8f4ffc20c2c39e9a9259884d4204595e2623a56.png?width=300", "Bombones de cacao", "$9.990", ""]]}, "tech": {"t": "Lo nuevo en tech", "b": "Volta", "m1": "#e5ebff", "m2": "#3b5bdb", "items": [["img", "https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/77ca970aa853123c34203a42063ed8ed75c7db65b16a59cadf7a2f43df7fd0c8.png?width=300", "Audífonos inalámbricos", "$29.990", "$34.990"], ["img", "https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/df61384d09daeefd17a7c8de9568f308ab3f3e710c47cbb079dd58946a59d4ca.png?width=300", "Audífonos in-ear", "$19.990", ""], ["img", "https://budget-tech-accessories-desk.mock.shop/cdn/shop/mock-shop-production-media/_image_studio/0624f63f-a5fc-454b-a6b2-ae02450b6f2d/dbd9dddadf06f7ff5bced669243d99904b493308b482f33b899c6a0473fef7e2.png?width=300", "Cargador inalámbrico", "$12.990", ""]]}};
-  let estilo = "beauty";
+  let estilo = "beauty", tienda = "";
   const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function pintar(k) {
     const st = STY[k]; if (!st) return; estilo = k;
@@ -250,11 +256,18 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     mk.style.setProperty("--ry", (x * 22 - 4).toFixed(1) + "deg"); mk.style.setProperty("--rx", (-y * 14 + 3).toFixed(1) + "deg");
   });
   pintar("beauty"); iniciar();
+  document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+    tienda = b.dataset.t; auto = false; clearInterval(timer); pg.classList.add("off");
+    if (b.dataset.s !== estilo) cambiar(b.dataset.s);
+    const el = document.getElementById("elegida"); el.textContent = "Tienda elegida: " + tienda + " ✓"; el.hidden = false;
+    document.getElementById("f").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+    setTimeout(() => document.getElementById("email").focus({ preventScroll: true }), 400);
+  }));
   const $ = id => document.getElementById(id);
   const f = $("f");
   f.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim(), estilo: estilo };
+    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim(), estilo: estilo, tienda: tienda };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { $("err").textContent = "Escribe un correo válido."; $("email").focus(); return; }
     $("err").textContent = "";
     if (CFG.googleForm) {
@@ -262,7 +275,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       for (const k in d) if (CFG.entries[k]) body.append(CFG.entries[k], d[k]);
       try { await fetch(CFG.googleForm, { method: "POST", mode: "no-cors", body }); } catch (x) {}
     }
-    const msg = "Hola Angel, quiero mi tienda Shopify. Nombre: " + (d.nombre || "-") + ". País: " + d.pais + ". Vendo: " + (d.vende || "-") + ". Estilo: " + d.estilo + ". Correo: " + d.email;
+    const msg = "Hola Angel, quiero mi tienda Shopify. Nombre: " + (d.nombre || "-") + ". País: " + d.pais + ". Vendo: " + (d.vende || "-") + ". Estilo: " + d.estilo + (d.tienda ? ". Tienda elegida: " + d.tienda : "") + ". Correo: " + d.email;
     $("wa").href = "https://wa.me/56922114815?text=" + encodeURIComponent(msg);
     f.style.display = "none";
     $("done").style.display = "grid";
