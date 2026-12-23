@@ -65,6 +65,16 @@ h2{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 18px}
 .cta{background:var(--acc);color:var(--accInk);text-align:center}
 .cta h2{margin-bottom:12px}
 .cta .btn{display:inline-block;background:#ffffff;color:#004c3f;margin-top:10px}
+.side{display:grid;gap:12px}
+.chips-t{margin:0;font-size:14px;color:#d4ebe3}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center}
+.chips button[aria-pressed=true]{background:#fff;color:#004c3f;border-color:#fff}
+.mock{--m1:#e3f1df;--m2:#008060}
+.mock .banner{background:var(--m1);transition:background .3s}
+.mock .tag{background:var(--m2)}
+.p img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#f4f4f4}
+@media(prefers-reduced-motion:reduce){.mock .banner{transition:none}}
 footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{transform:none}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.badge{display:none}}
@@ -108,15 +118,20 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     </div>
   </div>
 
-  <div class="mock" aria-hidden="true">
-    <div class="bar"><i></i><i></i><i></i><b>tu-tienda.myshopify.com</b></div>
-    <div class="shop">
-      <div class="nav"><span>Tu Marca</span><span>Inicio · Productos · Contacto</span></div>
-      <div class="banner"><strong>Colección de temporada</strong><small>Envíos a todo el país</small><br><span class="tag">Lleva 2 y ahorra 10%</span></div>
-      <div class="grid">
-        <div class="p"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e9f5e1"/><path d="M32 26l12-6c2 5 10 5 12 0l12 6 10 14-11 6-4-4v38H37V42l-4 4-11-6z" fill="#008060"/><path d="M44 20c2 5 10 5 12 0" fill="none" stroke="#0b5e36" stroke-width="2"/></svg>Polera básica<br><b>$12.990</b><s>$15.990</s></div>
-        <div class="p"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f6f1e6"/><rect x="30" y="38" width="40" height="44" rx="6" fill="#d9c6a5"/><rect x="30" y="52" width="40" height="16" fill="#004c3f"/><text x="50" y="63" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif">SOYA</text><path d="M50 24c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#f2a33a"/><rect x="49" y="34" width="2" height="5" fill="#333"/></svg>Vela de soya<br><b>$9.990</b></div>
-        <div class="p"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#eef3ea"/><path d="M34 22h32l4 10v50H30V32z" fill="#5b3a29"/><rect x="30" y="30" width="40" height="3" fill="#3d2519"/><circle cx="50" cy="56" r="11" fill="#95bf47"/><ellipse cx="50" cy="56" rx="4" ry="6" fill="#5b3a29"/><path d="M50 50v12" stroke="#95bf47" stroke-width="1.2"/></svg>Café de grano<br><b>$8.990</b></div>
+  <div class="side">
+    <p class="chips-t">Elige el estilo de tu tienda:</p>
+    <div class="chips" id="chips" role="group" aria-label="Estilo de tienda">
+      <button type="button" data-s="beauty" aria-pressed="true">Beauty</button>
+      <button type="button" data-s="moda" aria-pressed="false">Moda</button>
+      <button type="button" data-s="cafe" aria-pressed="false">Café y gourmet</button>
+      <button type="button" data-s="tech" aria-pressed="false">Tech</button>
+    </div>
+    <div class="mock" id="mock" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><b>tu-tienda.myshopify.com</b></div>
+      <div class="shop">
+        <div class="nav"><span id="mbrand">Tu Marca</span><span>Inicio · Productos · Contacto</span></div>
+        <div class="banner"><strong id="mtitle">Rutina glow</strong><small>Envíos a todo el país</small><br><span class="tag">Lleva 2 y ahorra 10%</span></div>
+        <div class="grid" id="mgrid"></div>
       </div>
     </div>
   </div>
@@ -158,13 +173,29 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   // Cuando exista el Google Form: pegar aquí su URL formResponse y los entry IDs.
   const CFG = {
     googleForm: "",
-    entries: { email: "", nombre: "", pais: "", vende: "" }
+    entries: { email: "", nombre: "", pais: "", vende: "", estilo: "" }
   };
+  const STY = {"beauty": {"t": "Rutina glow", "b": "Lumière", "m1": "#fbe3ec", "m2": "#c2185b", "items": [["img", "https://cdn.shopify.com/s/files/1/0831/4794/8256/files/hf_20261031_142708_006051f2-8d8a-4ab7-9488-556cb9ee5f0d.png?width=300", "Glow Renewal Serum", "$34.990", ""], ["img", "https://cdn.shopify.com/s/files/1/0831/4794/8256/files/hf_20261104_123309_3878c739-6cc7-4f2f-82f4-59824596f5d9.png?width=300", "Hydra Glow Cream", "$29.990", ""], ["img", "https://cdn.shopify.com/s/files/1/0831/4794/8256/files/hf_20261104_123312_60154d88-6f36-437d-b6bb-2dc18c9e8daa.png?width=300", "Silk Lip Oil", "$16.990", "$19.990"]]}, "moda": {"t": "Nueva colección", "b": "Tu Marca", "m1": "#e9edf2", "m2": "#1f2a37", "items": [["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#eef0f3\"/><path d=\"M32 26l12-6c2 5 10 5 12 0l12 6 10 14-11 6-4-4v38H37V42l-4 4-11-6z\" fill=\"#1f2a37\"/></svg>", "Polera básica", "$12.990", "$15.990"], ["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#f3efe9\"/><path d=\"M24 60c0-18 12-30 26-30s26 12 26 30z\" fill=\"#b5473a\"/><path d=\"M20 60h62c4 0 4 6 0 6H20c-4 0-4-6 0-6z\" fill=\"#8e3329\"/><circle cx=\"50\" cy=\"31\" r=\"3\" fill=\"#8e3329\"/></svg>", "Gorra clásica", "$9.990", ""], ["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#eaf1f4\"/><path d=\"M14 62c8 0 16-14 24-14 6 0 8 6 16 8l24 4c6 1 9 5 9 10v4H14z\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"3\"/><path d=\"M14 70h73v6H14z\" fill=\"#1f2a37\"/></svg>", "Zapatilla urbana", "$39.990", ""]]}, "cafe": {"t": "Tostado esta semana", "b": "Tu Café", "m1": "#f1e4d3", "m2": "#7b4a2d", "items": [["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#f3ece3\"/><path d=\"M34 22h32l4 10v50H30V32z\" fill=\"#5b3a29\"/><rect x=\"30\" y=\"30\" width=\"40\" height=\"3\" fill=\"#3d2519\"/><circle cx=\"50\" cy=\"56\" r=\"11\" fill=\"#e7c27d\"/><ellipse cx=\"50\" cy=\"56\" rx=\"4\" ry=\"6\" fill=\"#5b3a29\"/></svg>", "Café de grano", "$8.990", ""], ["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#f6f1e6\"/><rect x=\"28\" y=\"34\" width=\"36\" height=\"40\" rx=\"6\" fill=\"#e9dcc3\" stroke=\"#5b3a29\" stroke-width=\"3\"/><path d=\"M64 42h6a8 8 0 010 16h-6\" fill=\"none\" stroke=\"#5b3a29\" stroke-width=\"3\"/><path d=\"M38 24c2 3-2 5 0 8M48 22c2 3-2 5 0 8\" stroke=\"#b08a66\" stroke-width=\"2\" fill=\"none\"/></svg>", "Taza cerámica", "$7.990", ""], ["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#f3ece3\"/><rect x=\"26\" y=\"26\" width=\"48\" height=\"48\" rx=\"4\" fill=\"#4a2c20\"/><path d=\"M26 42h48M26 58h48M42 26v48M58 26v48\" stroke=\"#2f1a12\" stroke-width=\"2\"/><rect x=\"26\" y=\"56\" width=\"48\" height=\"18\" fill=\"#c9a227\"/></svg>", "Chocolate 70%", "$4.990", "$5.990"]]}, "tech": {"t": "Lo nuevo en tech", "b": "Tu Tienda", "m1": "#e5ebff", "m2": "#3b5bdb", "items": [["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#eceff5\"/><path d=\"M26 58V48a24 24 0 0148 0v10\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"5\"/><rect x=\"20\" y=\"54\" width=\"14\" height=\"22\" rx=\"5\" fill=\"#3b5bdb\"/><rect x=\"66\" y=\"54\" width=\"14\" height=\"22\" rx=\"5\" fill=\"#3b5bdb\"/></svg>", "Audífonos", "$24.990", "$29.990"], ["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#eef3f6\"/><rect x=\"36\" y=\"30\" width=\"28\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"3\"/><path d=\"M44 24v6M56 24v6\" stroke=\"#1f2a37\" stroke-width=\"3\"/><path d=\"M50 64c0 10 10 8 10 18\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"3\"/><path d=\"M48 40l-4 9h6l-3 8\" fill=\"none\" stroke=\"#3b5bdb\" stroke-width=\"3\"/></svg>", "Cargador rápido", "$12.990", ""], ["svg", "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#f1eef7\"/><rect x=\"34\" y=\"18\" width=\"32\" height=\"64\" rx=\"8\" fill=\"#7048e8\"/><circle cx=\"44\" cy=\"30\" r=\"5\" fill=\"#1f2a37\"/><circle cx=\"44\" cy=\"42\" r=\"3\" fill=\"#1f2a37\"/></svg>", "Funda MagSafe", "$9.990", ""]]}};
+  let estilo = "beauty";
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function pintar(k) {
+    const st = STY[k]; if (!st) return; estilo = k;
+    const m = document.getElementById("mock");
+    m.style.setProperty("--m1", st.m1); m.style.setProperty("--m2", st.m2);
+    document.getElementById("mtitle").textContent = st.t;
+    document.getElementById("mbrand").textContent = st.b;
+    document.getElementById("mgrid").innerHTML = st.items.map(([tipo, src, n, p, o]) =>
+      '<div class="p">' + (tipo === "img" ? '<img src="' + esc(src) + '" alt="" loading="lazy" width="300" height="300">' : src) +
+      esc(n) + '<br><b>' + esc(p) + '</b>' + (o ? '<s>' + esc(o) + '</s>' : '') + '</div>').join("");
+    document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === k)));
+  }
+  document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (b) pintar(b.dataset.s); });
+  pintar("beauty");
   const $ = id => document.getElementById(id);
   const f = $("f");
   f.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim() };
+    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim(), estilo: estilo };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { $("err").textContent = "Escribe un correo válido."; $("email").focus(); return; }
     $("err").textContent = "";
     if (CFG.googleForm) {
@@ -172,7 +203,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       for (const k in d) if (CFG.entries[k]) body.append(CFG.entries[k], d[k]);
       try { await fetch(CFG.googleForm, { method: "POST", mode: "no-cors", body }); } catch (x) {}
     }
-    const msg = "Hola Angel, quiero mi tienda Shopify. Nombre: " + (d.nombre || "-") + ". País: " + d.pais + ". Vendo: " + (d.vende || "-") + ". Correo: " + d.email;
+    const msg = "Hola Angel, quiero mi tienda Shopify. Nombre: " + (d.nombre || "-") + ". País: " + d.pais + ". Vendo: " + (d.vende || "-") + ". Estilo: " + d.estilo + ". Correo: " + d.email;
     $("wa").href = "https://wa.me/56922114815?text=" + encodeURIComponent(msg);
     f.style.display = "none";
     $("done").style.display = "grid";
