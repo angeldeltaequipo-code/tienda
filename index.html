@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crea tu tienda Shopify gratis</title>
+<meta name="claude:search" content="Landing de captación para pedir una tienda Shopify creada sin costo por un Shopify Partner. El visitante deja su correo, país y qué vende, y recibe la tienda transferida por correo. Página verde y compacta con formulario, tienda de ejemplo con productos, pasos y preguntas frecuentes, en español.">
 <meta name="description" content="Recibe tu tienda Shopify lista para vender: diseño, productos y apps configuradas. El acceso te llega directo a tu correo.">
 <link rel="icon" href="https://okapps.app/okapps-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,7 +103,52 @@ h2{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 18px}
 footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.mock{--rx:4deg;--ry:-7deg}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.badge{display:none}}
-.muestras .soon .ph{aspect-ratio:360/350;display:grid;place-items:center;border-radius:inherit;background:repeating-linear-gradient(135deg,rgba(127,127,127,.10) 0 12px,rgba(127,127,127,.04) 12px 24px);font-weight:800;font-size:22px;letter-spacing:.02em;color:#555}.muestras .soon{opacity:.9}</style>
+.muestras .soon .ph{aspect-ratio:360/350;display:grid;place-items:center;border-radius:inherit;background:repeating-linear-gradient(135deg,rgba(127,127,127,.10) 0 12px,rgba(127,127,127,.04) 12px 24px);font-weight:800;font-size:22px;letter-spacing:.02em;color:#555}.muestras .soon{opacity:.9}
+.cat{background:#f6f5f2;color:#16181a;padding-block:64px 72px}
+.cat h2{color:#16181a;max-width:18em;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+.cat .sub{color:#5b6066;max-width:44em;margin:0}
+.cat__eye{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8a8f96}
+.show{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;align-items:stretch;margin-top:32px;border-radius:28px;background:#fff;border:1px solid #e7e5df;box-shadow:0 30px 60px -40px rgba(20,20,30,.35);overflow:hidden}
+.show__scene{position:relative;min-height:640px;perspective:1700px;--mx:0;--my:0;background:radial-gradient(120% 90% at 30% 20%,#fff 0%,var(--c2) 60%,color-mix(in srgb,var(--c) 16%,var(--c2)) 100%)}
+.glow{display:none}
+.ph3d{position:absolute;margin:0;width:250px;padding:9px;border-radius:38px;background:linear-gradient(160deg,#2b2d31,#101114);box-shadow:0 44px 60px -28px rgba(40,20,30,.55),0 10px 20px -10px rgba(40,20,30,.3),0 0 0 1.5px #3a3d42 inset;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.ph3d::before{content:"";position:absolute;top:17px;left:50%;width:64px;height:17px;margin-left:-32px;border-radius:99px;background:#0b0c0e;z-index:2}
+.ph3d__scr{height:520px;padding-top:34px;border-radius:30px;overflow:hidden;background:#fff}
+.ph3d__scr img{display:block;width:100%;height:auto}
+.ph3d figcaption{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#333)}
+.ph3d--a{left:48%;top:calc(50% - 306px);z-index:2;transform:rotateY(calc(-15deg + var(--mx)*10deg)) rotateX(calc(4deg - var(--my)*8deg)) rotateZ(1deg)}
+.ph3d--b{left:8%;top:calc(50% - 276px);transform:translateZ(-120px) rotateY(calc(17deg + var(--mx)*10deg)) rotateX(calc(4deg - var(--my)*8deg)) rotateZ(-1.5deg) scale(.92)}
+.tag3d{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:99px;background:#fff;color:#16181a;font-size:13px;font-weight:700;box-shadow:0 12px 26px -10px rgba(40,20,30,.35),0 0 0 1px rgba(0,0,0,.05);animation:bob 5s ease-in-out infinite}
+.tag3d::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.t1{left:34%;top:calc(50% - 340px)}.t2{right:5%;top:48%;animation-delay:-1.6s}.t3{left:5%;top:calc(50% + 190px);animation-delay:-3.1s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes roll{0%,4%{transform:translateY(0)}96%,100%{transform:translateY(calc(-100% + 486px))}}
+.roll{animation:roll var(--d,50s) linear infinite alternate}
+.show__scene:hover .roll,.ph3d__scr:focus .roll{animation-play-state:paused}
+.show__info{padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f1f0ec;color:#44484e}.pill.ok{background:#e4f5ec;color:#0b6b45}.pill.ok::before{content:"●";font-size:9px;margin-right:6px;vertical-align:1px}
+.show__info h3{font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-.025em;margin:0 0 12px;color:#16181a}.show__info h3 small{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--c);margin-top:10px}
+.show__info>p{color:#5b6066;margin:0 0 22px;max-width:34em}
+.show__li{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0;border-top:1px solid #eceae4}.show__li li{position:relative;padding:13px 0 13px 34px;border-bottom:1px solid #eceae4}.show__li li::before{content:"";position:absolute;left:2px;top:16px;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}.show__li b{display:block;color:#16181a;font-size:15px}.show__li span{font-size:14px;color:#6a6f76}
+.show__cta{display:flex;flex-wrap:wrap;gap:10px}.pick.big,.ghost{font:inherit;font-weight:700;font-size:16px;min-height:52px;padding:13px 22px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s,background .15s}.pick.big{background:#16181a;color:#fff;border:0}.pick.big:hover{background:#000;transform:translateY(-1px)}.ghost{border:1.5px solid #d9d6cf;color:#16181a;background:#fff}.ghost:hover{border-color:#16181a}
+.cat .fine{color:#8a8f96;font-size:13px;margin:16px 0 0}
+.find{margin-top:56px}.find label{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#16181a;margin-bottom:12px}.find__row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.find input{flex:1 1 300px;max-width:520px;background:#fff;color:#16181a;border:1.5px solid #dcd9d2;border-radius:14px;padding:14px 16px;font-size:16px}.find input::placeholder{color:#9a9ea5}.find input:focus{outline:0;border-color:#16181a}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}.fchips button{font:inherit;font-size:14px;font-weight:700;padding:10px 16px;min-height:44px;border-radius:99px;border:1.5px solid #dcd9d2;background:#fff;color:#44484e;cursor:pointer}.fchips button[aria-pressed=true]{background:#16181a;border-color:#16181a;color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:22px}
+.sc{background:#fff;color:#16181a;border:1px solid #e7e5df;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.sc:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(20,20,30,.4)}.sc[hidden]{display:none}
+.sc__top{position:relative;aspect-ratio:4/3;background:linear-gradient(150deg,var(--c2),color-mix(in srgb,var(--c) 18%,#fff));display:grid;place-items:center;overflow:hidden}.sc__top img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wm{font-size:30px;font-weight:800;color:var(--c);text-align:center;line-height:1.1}.wm i{display:block;font:600 11px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.st{position:absolute;left:12px;top:12px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#44484e;box-shadow:0 0 0 1px rgba(0,0,0,.06)}.st.ok{background:#0b6b45;color:#fff;box-shadow:none}
+.sc__b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}.sc__b h3{margin:0;font-size:18px;letter-spacing:-.01em}.sc__b p{margin:0;font-size:13px;color:#6a6f76}.sc .cbt{margin-top:auto;padding-top:12px}.sc .cbt button{background:#16181a;color:#fff;border:0;width:100%;border-radius:12px}
+.sc.soon .cbt button{background:#fff;color:#16181a;border:1.5px solid #d9d6cf}
+.sc.ask{background:#fff;border:1.5px dashed #c9c5bb;justify-content:center}.sc.ask .sc__b p{color:#6a6f76}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.show__scene{min-height:480px}.show__info{padding:28px 22px 26px}.ph3d{width:190px;padding:7px;border-radius:30px}.ph3d__scr{height:392px;padding-top:26px;border-radius:24px}.ph3d::before{width:50px;height:13px;margin-left:-25px;top:13px}.ph3d--a{left:46%;top:30px}.ph3d--b{left:3%;top:52px}.t2{top:46%}.tag3d{font-size:11px;padding:7px 11px 7px 9px}.t1{left:26%;top:8px}.t3{top:auto;bottom:44px}@keyframes roll{0%,4%{transform:translateY(0)}96%,100%{transform:translateY(calc(-100% + 366px))}}}
+.scenes{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.9);box-shadow:0 10px 24px -12px rgba(40,20,30,.4),0 0 0 1px rgba(0,0,0,.05)}.scenes button{font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:6px 14px;border-radius:99px;border:0;background:transparent;color:#44484e;cursor:pointer}.scenes button[aria-pressed=true]{background:#16181a;color:#fff}
+.more{margin:14px 0 0;font-size:14px}.more a{color:#16181a;font-weight:700;text-underline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){.roll,.tag3d{animation:none}.ph3d__scr{overflow-y:auto}.ph3d{transition:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="https://okapps.app/"><img src="https://okapps.app/okapps-logo.png" alt="" width="32" height="32">OK Apps</a><div class="badge">Angel Lara · Shopify Partner</div></div></header>
@@ -165,16 +211,47 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   </div>
 </div></div>
 
-<section id="catalogo"><div class="wrap">
-  <h2>Elige tu tienda lista</h2>
-  <p class="sub">Tiendas ya diseñadas, con portada, página de producto y packs con Kaching Bundles. Hay dos modelos: contra entrega (con Releasit) y pago anticipado. La primera ya está lista; las demás se suman a medida que las terminamos.</p>
-  <div class="muestras">
-    <figure><img src="muestras/beauty.webp?v=3" alt="Portada de la tienda Lumière en un celular" loading="lazy" width="360" height="350"><figcaption><b>Lumière · Beauty y cuidado de la piel</b><span>Contra entrega · packs 1/2/3 con Kaching Bundles · pedido con Releasit · OK Theme</span><div class="cbt"><a class="ver" href="producto-beauty.html" target="_blank" rel="noopener">Ver página de producto</a><button type="button" class="pick" data-s="beauty" data-t="Lumière">Quiero esta tienda</button></div></figcaption></figure>
-    <figure class="soon"><div class="ph" aria-hidden="true">Alba Studio</div><figcaption><b>Alba Studio · Moda mujer</b><span>Pago anticipado · en preparación</span><div class="cbt"><button type="button" class="pick" data-s="moda" data-t="Alba Studio">Avísame cuando esté</button></div></figcaption></figure>
-    <figure class="soon"><div class="ph" aria-hidden="true">Cumbre</div><figcaption><b>Cumbre · Café y gourmet</b><span>Contra entrega · en preparación</span><div class="cbt"><button type="button" class="pick" data-s="cafe" data-t="Cumbre">Avísame cuando esté</button></div></figcaption></figure>
-    <figure class="soon"><div class="ph" aria-hidden="true">Onda</div><figcaption><b>Onda · Tech y accesorios</b><span>Pago anticipado · en preparación</span><div class="cbt"><button type="button" class="pick" data-s="tech" data-t="Onda">Avísame cuando esté</button></div></figcaption></figure>
+<section id="catalogo" class="cat"><div class="wrap">
+  <p class="cat__eye">Catálogo de tiendas</p>
+  <h2>Elige una tienda lista y pruébala con tu producto</h2>
+  <p class="sub">Cada tienda viene con portada, página de producto larga, packs y botón de compra ya configurados. Mira cómo se ve en un celular, busca tu nicho y pídela.</p>
+
+  <div class="show" id="show" style="--c:#C2185B;--c2:#fbe3ec">
+    <div class="show__scene" id="scene" aria-label="Vista de la tienda Lumière en dos celulares">
+      <div class="glow" aria-hidden="true"></div>
+      <figure class="ph3d ph3d--b"><div class="ph3d__scr" tabindex="0" aria-label="Portada de la tienda, se desplaza sola"><img class="roll" src="muestras/home-beauty.webp" alt="Portada de la tienda Lumière en un celular" width="480" height="5068" loading="lazy" style="--d:46s"></div><figcaption>Portada</figcaption></figure>
+      <figure class="ph3d ph3d--a"><div class="ph3d__scr" tabindex="0" aria-label="Pantalla de la tienda, se desplaza sola"><img class="roll" id="shot" src="muestras/pdp-beauty-s.webp?v=4" alt="Página de producto de la tienda Lumière en un celular" width="480" height="8272" loading="lazy" style="--d:64s"></div><figcaption id="shotc">Página de producto</figcaption></figure>
+      <div class="scenes" id="scenes" role="group" aria-label="Qué mostrar en el celular"><button type="button" aria-pressed="true" data-src="muestras/pdp-beauty-s.webp?v=4" data-h="8272" data-d="64s" data-c="Página de producto">Producto</button><button type="button" aria-pressed="false" data-src="muestras/form-beauty.webp" data-h="1822" data-d="16s" data-c="Formulario de pedido">Pedido</button><button type="button" aria-pressed="false" data-src="muestras/rescate-beauty.webp" data-h="1039" data-d="8s" data-c="Oferta de rescate">Rescate</button></div>
+      <span class="tag3d t1">Packs 1 · 2 · 3</span><span class="tag3d t2">Pagar al recibir</span><span class="tag3d t3">Oferta −15%</span>
+    </div>
+    <div class="show__info">
+      <div class="pills"><span class="pill ok">Lista para entregar</span><span class="pill">Contra entrega</span><span class="pill">Chile</span></div>
+      <h3>Lumière <small>Beauty y cuidado de la piel</small></h3>
+      <p>Capturas reales de la tienda Shopify que recibes. Te llevas el diseño, la estructura y las apps configuradas; los productos son de ejemplo y se cambian por los tuyos.</p>
+      <ul class="show__li">
+        <li><b>Página de producto completa</b><span>Gancho, beneficios, pasos, comparación, oferta de cierre, garantía y preguntas.</span></li>
+        <li><b>Packs con Kaching Bundles</b><span>1, 2 (−10%) y 3 (−15%) unidades, con el color de la marca.</span></li>
+        <li><b>Pedido con Releasit</b><span>Formulario en español, oferta después del pedido y descuento de rescate.</span></li>
+        <li><b>OK Theme</b><span>Logo, tipografías, footer y carrito ya armados.</span></li>
+      </ul>
+      <div class="show__cta"><button type="button" class="pick big" data-s="beauty" data-t="Lumière">Quiero esta tienda</button><button type="button" class="pick ghost" data-s="beauty" data-t="Lumière (quiero verla en vivo)">Quiero verla en vivo</button></div>
+      <p class="more"><a href="producto-beauty.html" target="_blank" rel="noopener">Ver la página de producto completa →</a></p>
+      <p class="fine">Productos y precios de ejemplo: antes de entregarla cargamos los tuyos. Las ventas dependen de tu producto, tu oferta y tu publicidad.</p>
+    </div>
   </div>
-  <p class="fine" style="color:var(--mute);margin-top:12px">Productos y precios de ejemplo. Antes de entregarla cargamos los productos que vas a vender.</p>
+
+  <div class="find">
+    <label for="q">Busca tu nicho</label>
+    <div class="find__row"><input id="q" type="search" placeholder="audífonos, café, ropa, skincare…" autocomplete="off"><div class="fchips" id="fchips" role="group" aria-label="Filtrar por modelo"><button type="button" data-f="" aria-pressed="true">Todas</button><button type="button" data-f="cod" aria-pressed="false">Contra entrega</button><button type="button" data-f="pre" aria-pressed="false">Pago anticipado</button></div></div>
+  </div>
+
+  <div class="grid3" id="grid">
+    <article class="sc" data-m="cod" data-k="lumiere beauty belleza skincare piel serum sérum crema labial cosmetica cosmética maquillaje" style="--c:#C2185B;--c2:#fbe3ec"><div class="sc__top"><img src="muestras/beauty.webp?v=3" alt="" loading="lazy" width="360" height="350"><span class="st ok">Lista</span></div><div class="sc__b"><h3>Lumière</h3><p>Beauty y cuidado de la piel · contra entrega</p><div class="cbt"><button type="button" class="pick" data-s="beauty" data-t="Lumière">Quiero esta tienda</button></div></div></article>
+    <article class="sc soon" data-m="pre" data-k="alba studio moda ropa mujer vestido chaqueta bomber bolso carteras accesorios" style="--c:#9B1C2C;--c2:#f6e3e3"><div class="sc__top"><div class="wm" style="font-family:Georgia,serif;letter-spacing:.14em">ALBA <i>studio</i></div><span class="st">En preparación</span></div><div class="sc__b"><h3>Alba Studio</h3><p>Moda mujer · pago anticipado</p><div class="cbt"><button type="button" class="pick" data-s="moda" data-t="Alba Studio (avísame)">Avísame cuando esté</button></div></div></article>
+    <article class="sc soon" data-m="cod" data-k="cumbre cafe café gourmet grano bombones chocolate te té alimentos" style="--c:#7B4A2D;--c2:#f1e4d3"><div class="sc__top"><div class="wm" style="font-family:Georgia,serif">Cumbre<i>café de origen</i></div><span class="st">En preparación</span></div><div class="sc__b"><h3>Cumbre</h3><p>Café y gourmet · contra entrega</p><div class="cbt"><button type="button" class="pick" data-s="cafe" data-t="Cumbre (avísame)">Avísame cuando esté</button></div></div></article>
+    <article class="sc soon" data-m="pre" data-k="onda tech tecnologia tecnología audifonos audífonos auriculares cargador inalambrico inalámbrico gadgets electronica electrónica celular" style="--c:#3B5BDB;--c2:#e5ebff"><div class="sc__top"><div class="wm" style="letter-spacing:-.02em">onda<i>audio y accesorios</i></div><span class="st">En preparación</span></div><div class="sc__b"><h3>Onda</h3><p>Tech y accesorios · pago anticipado</p><div class="cbt"><button type="button" class="pick" data-s="tech" data-t="Onda (avísame)">Avísame cuando esté</button></div></div></article>
+    <article class="sc ask" id="ask" data-m="" data-k="" style="--c:#008060;--c2:#e3f3ee"><div class="sc__b"><h3>¿No está tu nicho?</h3><p id="askp">Dime qué quieres vender y armo la tienda con ese producto.</p><div class="cbt"><button type="button" class="pick" data-s="beauty" data-t="Tienda a pedido" id="askb">Pedir mi tienda</button></div></div></article>
+  </div>
 </div></section>
 
 <section><div class="wrap">
@@ -256,6 +333,15 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     mk.style.setProperty("--ry", (x * 22 - 4).toFixed(1) + "deg"); mk.style.setProperty("--rx", (-y * 14 + 3).toFixed(1) + "deg");
   });
   pintar("beauty"); iniciar();
+
+  { const sc=document.getElementById("scene"); if(sc && !RM){ sc.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse")return; const r=sc.getBoundingClientRect(); sc.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5).toFixed(3)); sc.style.setProperty("--my",((e.clientY-r.top)/r.height-.5).toFixed(3)); }); sc.addEventListener("pointerleave",()=>{ sc.style.setProperty("--mx",0); sc.style.setProperty("--my",0); }); }
+    const q=document.getElementById("q"), fc=document.getElementById("fchips"), cards=[...document.querySelectorAll("#grid .sc:not(.ask)")], askp=document.getElementById("askp"), askb=document.getElementById("askb"); let fm="";
+    const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    function filtra(){ const v=norm(q.value.trim()); let n=0; cards.forEach(c=>{ const ok=(!fm||c.dataset.m===fm)&&(!v||v.split(/\s+/).every(w=>norm(c.dataset.k).includes(w))); c.hidden=!ok; if(ok)n++; });
+      if(v&&!n){ askp.textContent="Todavía no hay una tienda de «"+q.value.trim()+"» en el catálogo. Pídela y la armo con ese producto."; askb.dataset.t="Tienda a pedido: "+q.value.trim(); } else { askp.textContent="Dime qué quieres vender y armo la tienda con ese producto."; askb.dataset.t="Tienda a pedido"; } }
+    q.addEventListener("input",filtra);
+    fc.addEventListener("click",e=>{ const b=e.target.closest("button[data-f]"); if(!b)return; fm=b.dataset.f; fc.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); filtra(); }); }
+    { const sb=document.getElementById("scenes"), im=document.getElementById("shot"), cp=document.getElementById("shotc"); sb.addEventListener("click",e=>{ const b=e.target.closest("button[data-src]"); if(!b)return; sb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); im.style.animation="none"; im.src=b.dataset.src; im.height=b.dataset.h; im.style.setProperty("--d",b.dataset.d); cp.textContent=b.dataset.c; void im.offsetWidth; im.style.animation=""; }); }
   document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
     tienda = b.dataset.t; auto = false; clearInterval(timer); pg.classList.add("off");
     if (b.dataset.s !== estilo) cambiar(b.dataset.s);
@@ -263,6 +349,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     document.getElementById("f").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
     setTimeout(() => document.getElementById("email").focus({ preventScroll: true }), 400);
   }));
+  { const q = new URLSearchParams(location.search).get("tienda"); const qb = q && document.querySelector('.pick[data-s="' + q + '"]'); if (qb) setTimeout(() => qb.click(), 300); }
   const $ = id => document.getElementById(id);
   const f = $("f");
   f.addEventListener("submit", async e => {
