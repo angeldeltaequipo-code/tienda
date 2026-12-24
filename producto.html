@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página de producto real · OK Theme</title>
+<meta name="description" content="Así se ve la página de producto de la tienda en un celular: packs con Kaching Bundles y compra lista.">
+<link rel="icon" href="https://okapps.app/okapps-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--card:#fafafa;--ink:#141414;--mute:#555;--line:#e6e6e6;--b:#16181a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding:14px 20px}
+.top a{font-weight:700;font-size:14px;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:8px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:start}
+.info{position:sticky;top:20px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:6px 0 10px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 20px;max-width:34em}
+ul.feat{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
+ul.feat li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+ul.feat b{display:block;font-size:15px}
+ul.feat span{color:var(--mute);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-weight:800;font-size:16px;border-radius:10px;padding:13px 18px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;justify-content:center;background:var(--b);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.phone{background:#111;border-radius:42px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.16)}
+.screen{border-radius:32px;overflow:hidden;background:#fff;height:min(820px,calc(100vh - 60px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.screen img{display:block;width:100%;height:auto}
+.shp{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;background:#fff}.shp img{width:22px;height:22px;display:block}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}.info{position:static}.phone{max-width:420px;margin:0 auto}.screen{height:auto;max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html#catalogo">← Volver al catálogo</a><span class="shp"><img src="muestras/shopify.webp" alt="" width="22" height="22">Tienda real en Shopify</span></div>
+<main class="wrap">
+<section class="info">
+<span class="eyebrow" id="eb"></span>
+<h1 id="h1">Así se ve la página de producto</h1>
+<p class="lead" id="lead"></p>
+<ul class="feat" id="feat"></ul>
+<div class="cta"><a class="btn" id="cta" href="index.html#catalogo">Quiero esta tienda</a><a class="btn alt" href="index.html#catalogo">Ver otras tiendas</a></div>
+<p class="note">El nombre, el logo, los textos y los precios se cambian por los tuyos. Las ventas dependen de tu producto, tu oferta y tu publicidad.</p>
+</section>
+<figure style="margin:0">
+<div class="phone"><div class="screen" tabindex="0" aria-label="Captura de la página de producto, se puede desplazar"><img id="shot" alt="" width="346" height="2687"></div></div>
+<figcaption class="hint">Desliza dentro del teléfono para ver la página</figcaption>
+</figure>
+</main>
+<script>
+(function(){
+var C="https://cdn.shopify.com/s/files/1/0790/3736/6428/files/";
+var KA=["Packs con Kaching Bundles","1 / 2 (−10%) / 3 (−15%) unidades. El pack se elige en la misma página."];
+var RE=["Pago contra entrega con Releasit","Botón para pedir y pagar al recibir, con formulario en español."];
+var PA=["Pago en línea","Agregar al carrito y comprar con el checkout de Shopify."];
+var TH=["OK Theme","Beneficios, cómo se usa, comparación, garantía y preguntas frecuentes ya armados."];
+var T={
+alba:{n:"Alba Studio",sub:"Moda mujer",c:"#9B1C2C",p:"Bomber satinado",m:"pago anticipado",h:2687,f:[KA,PA,TH]},
+cruji:{n:"Cruji",sub:"Hogar y cocina",c:"#C2410C",p:"Moldes de silicona para airfryer",m:"contra entrega",h:2687,f:[KA,RE,TH]},
+onda:{n:"Onda",sub:"Tech y accesorios",c:"#3B5BDB",p:"Audífonos inalámbricos",m:"pago en línea y contra entrega",h:2687,f:[KA,PA,RE,TH]},
+trozza:{n:"Trozza",sub:"Hogar y cocina",c:"#15803D",p:"Picador de verduras multiusos",m:"contra entrega",h:3114,f:[KA,RE,TH]}
+};
+var k=(new URLSearchParams(location.search).get("t")||"").toLowerCase(), x=T[k];
+if(!x){location.replace("index.html#catalogo");return;}
+document.documentElement.style.setProperty("--b",x.c);
+document.title=x.n+" · página de producto real";
+document.getElementById("eb").textContent=x.sub;
+document.getElementById("h1").textContent=x.n+": así se ve la página de producto";
+var lead=document.getElementById("lead");
+lead.textContent="Esta es una captura de la tienda real, tal como la ve un cliente en el celular. Producto de ejemplo: "+x.p+". Modelo: "+x.m+".";
+var ul=document.getElementById("feat");
+x.f.forEach(function(a){var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=a[0];s.textContent=a[1];li.appendChild(b);li.appendChild(s);ul.appendChild(li);});
+var im=document.getElementById("shot"); im.src=C+"pdp-"+k+".webp"; im.height=x.h; im.alt="Página de producto de la tienda "+x.n+" en un celular";
+})();
+</script>
+</body>
+</html>
