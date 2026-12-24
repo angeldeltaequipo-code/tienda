@@ -381,5 +381,69 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   });
 }
 </script>
+<style>
+.swtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.swtabs button{position:relative;overflow:hidden;font:inherit;font-size:14px;font-weight:700;min-height:42px;padding:9px 16px;border-radius:99px;border:1px solid #dedbd3;background:#fff;color:#44484e;cursor:pointer}.swtabs button[aria-pressed=true]{background:#16181a;border-color:#16181a;color:#fff}.swtabs button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--tc,#fff)}.swtabs button[aria-pressed=true].run i{width:100%;transition:width var(--sw,9s) linear}
+.swtabs+.show{margin-top:14px}
+.show .ph3d,.show .tag3d,.show .show__info>*{transition:opacity .35s ease,translate .45s cubic-bezier(.2,.7,.2,1)}
+.show.sw .ph3d,.show.sw .tag3d{opacity:0;translate:-46px 0}.show.sw .show__info>*{opacity:0;translate:26px 0}
+.show.sw2 .ph3d,.show.sw2 .tag3d{translate:46px 0;transition:none}.show.sw2 .show__info>*{translate:-26px 0;transition:none}
+@media(prefers-reduced-motion:reduce){.show .ph3d,.show .tag3d,.show .show__info>*{transition:none}}
+</style>
+<script>
+(function(){
+  const show=document.getElementById("show"); if(!show) return;
+  const C="https://cdn.shopify.com/s/files/1/0790/3736/6428/files/";
+  const scene=document.getElementById("scene"), home=scene.querySelector(".ph3d--b img"), shot=document.getElementById("shot"), cap=document.getElementById("shotc"), scenes=document.getElementById("scenes"), tags=scene.querySelectorAll(".tag3d");
+  const info=show.querySelector(".show__info"), h3=info.querySelector("h3"), pills=info.querySelector(".pills"), li=info.querySelector(".show__li"), btns=info.querySelectorAll(".show__cta .pick"), more=info.querySelector(".more");
+  const shp=pills.firstElementChild.outerHTML, pl=(a)=>shp+'<span class="pill ok">Lista para entregar</span>'+a.map(t=>'<span class="pill">'+t+'</span>').join("");
+  const L=(a)=>a.map(x=>"<li><b>"+x[0]+"</b><span>"+x[1]+"</span></li>").join("");
+  const S=[
+    {s:"beauty",n:"Lumière",sub:"Beauty y cuidado de la piel",c:"#C2185B",c2:"#fbe3ec",home:[home.getAttribute("src"),home.getAttribute("height"),"46s"],pdp:[shot.getAttribute("src"),shot.getAttribute("height"),"64s"],pills:pills.innerHTML,li:li.innerHTML,tags:[...tags].map(t=>t.textContent),full:true},
+    {s:"moda",n:"Alba Studio",sub:"Moda mujer",c:"#9B1C2C",c2:"#f6e3e3",home:[C+"big-alba.webp",2041,"30s"],pdp:[C+"pdp-alba.webp",2687,"38s"],pills:pl(["Pago anticipado","Chile"]),li:L([["Página de producto completa","Gancho, beneficios, pasos, comparación, oferta de cierre, garantía y preguntas."],["Packs con Kaching Bundles","1, 2 (−10%) y 3 (−15%) prendas, con el color de la marca."],["Pago en línea","Agregar al carrito y comprar ahora, con el checkout de Shopify."],["OK Theme","Logo, tipografías, footer y carrito ya armados."]]),tags:["Packs 1 · 2 · 3","Pago seguro","Oferta −16%"]},
+    {s:"cafe",n:"Cruji",sub:"Hogar y cocina",c:"#C2410C",c2:"#fdebdd",home:[C+"big-cruji.webp",2041,"30s"],pdp:[C+"pdp-cruji.webp",2687,"38s"],pills:pl(["Contra entrega","México"]),li:L([["Producto en tendencia","Moldes de silicona para airfryer, con la página armada para ese producto."],["Packs con Kaching Bundles","1, 2 (−10%) y 3 (−15%) sets, con el color de la marca."],["Pedido con Releasit","Botón «Pedir y pagar al recibir» y formulario en español."],["OK Theme","Logo, tipografías, footer y carrito ya armados."]]),tags:["Packs 1 · 2 · 3","Pagar al recibir","Oferta −22%"]},
+    {s:"tech",n:"Onda",sub:"Tech y accesorios",c:"#3B5BDB",c2:"#e5ebff",home:[C+"big-onda.webp",2041,"30s"],pdp:[C+"pdp-onda.webp",2687,"38s"],pills:pl(["Pago anticipado","México"]),li:L([["Página de producto completa","Gancho, beneficios, pasos, comparación, oferta de cierre, garantía y preguntas."],["Packs con Kaching Bundles","1, 2 (−10%) y 3 (−15%) unidades, con el color de la marca."],["Dos formas de comprar","Pago en línea con Shopify y botón para pedir y pagar al recibir."],["OK Theme","Logo, tipografías, footer y carrito ya armados."]]),tags:["Packs 1 · 2 · 3","Pago seguro","Oferta −14%"]}
+  ];
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches, T=9000;
+  const bar=document.createElement("div"); bar.className="swtabs"; bar.setAttribute("role","group"); bar.setAttribute("aria-label","Tiendas del catálogo");
+  bar.innerHTML=S.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'" style="--tc:'+x.c+'">'+x.n+"<i></i></button>").join("");
+  show.parentNode.insertBefore(bar,show);
+  const tb=[...bar.querySelectorAll("button")];
+  S.slice(1).forEach(x=>{[x.home[0],x.pdp[0]].forEach(u=>{const im=new Image(); im.src=u;});});
+  const setImg=(im,a)=>{im.style.animation="none"; im.src=a[0]; im.setAttribute("height",a[1]); im.style.setProperty("--d",a[2]); void im.offsetWidth; im.style.animation="";};
+  let cur=0, timer=0, hold=false;
+  function paint(i){
+    const x=S[i]; cur=i;
+    show.style.setProperty("--c",x.c); show.style.setProperty("--c2",x.c2);
+    setImg(home,x.home); setImg(shot,x.pdp); cap.textContent="Página de producto";
+    home.alt="Portada de la tienda "+x.n+" en un celular"; shot.alt="Página de producto de la tienda "+x.n+" en un celular";
+    scene.setAttribute("aria-label","Vista de la tienda "+x.n+" en dos celulares");
+    scenes.hidden=!x.full; scenes.style.display=x.full?"":"none";
+    if(x.full) scenes.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===0));
+    tags.forEach((t,k)=>{t.textContent=x.tags[k]||"";});
+    h3.innerHTML=x.n+" <small>"+x.sub+"</small>"; pills.innerHTML=x.pills; li.innerHTML=x.li;
+    btns[0].dataset.s=x.s; btns[0].dataset.t=x.n; btns[1].dataset.s=x.s; btns[1].dataset.t=x.n+" (quiero verla en vivo)";
+    if(more) more.style.display=x.full?"":"none";
+    tb.forEach((b,k)=>{b.setAttribute("aria-pressed",k===i); b.classList.remove("run");});
+  }
+  function go(i){
+    i=(i+S.length)%S.length; if(i===cur) return;
+    if(RM){paint(i); return;}
+    show.classList.add("sw");
+    setTimeout(()=>{paint(i); show.classList.add("sw2"); show.classList.remove("sw"); void show.offsetWidth; show.classList.remove("sw2"); run();},360);
+  }
+  function run(){
+    clearTimeout(timer); tb.forEach(b=>b.classList.remove("run"));
+    if(RM||hold||document.hidden) return;
+    bar.style.setProperty("--sw",T+"ms"); void bar.offsetWidth; tb[cur].classList.add("run");
+    timer=setTimeout(()=>go(cur+1),T);
+  }
+  bar.addEventListener("click",e=>{const b=e.target.closest("button[data-i]"); if(!b) return; go(+b.dataset.i); run();});
+  const stop=()=>{hold=true; run();}, start=()=>{hold=false; run();};
+  show.addEventListener("mouseenter",stop); show.addEventListener("mouseleave",start);
+  show.addEventListener("focusin",stop); show.addEventListener("focusout",start);
+  document.addEventListener("visibilitychange",run);
+  if("IntersectionObserver" in window){new IntersectionObserver(es=>{hold=!es[0].isIntersecting; run();},{threshold:.25}).observe(show);} else run();
+})();
+</script>
 </body>
 </html>
