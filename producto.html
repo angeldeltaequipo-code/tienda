@@ -63,8 +63,9 @@ var T={
 alba:{n:"Alba Studio",sub:"Moda mujer",c:"#9B1C2C",p:"Bomber satinado",m:"pago anticipado",h:3114,f:[KA,PA,TH]},
 cruji:{n:"Cruji",sub:"Hogar y cocina",c:"#C2410C",p:"Moldes de silicona para airfryer",m:"contra entrega",h:2626,f:[KA,RE,TH]},
 onda:{n:"Onda",sub:"Tech y accesorios",c:"#3B5BDB",p:"Audífonos inalámbricos",m:"pago en línea y contra entrega",h:2627,f:[KA,PA,RE,TH]},
-trozza:{n:"Trozza",sub:"Hogar y cocina",c:"#15803D",p:"Picador de verduras multiusos",m:"contra entrega",h:3114,f:[KA,RE,TH]},
-  gotiva:{n:"Gotiva",sub:"Hogar y cocina",c:"#A16207",p:"Rociador de aceite para cocina",m:"contra entrega",h:2626,f:[KA,RE,TH]}
+trozza:{n:"Trozza",sub:"Hogar y cocina",c:"#15803D",p:"Picador de verduras multiusos",m:"contra entrega",h:2626,v:"-2",f:[KA,RE,TH]},
+  gotiva:{n:"Gotiva",sub:"Hogar y cocina",c:"#A16207",p:"Rociador de aceite para cocina",m:"contra entrega",h:2626,f:[KA,RE,TH]},
+  tensa:{n:"Tensa",sub:"Deporte y fitness",c:"#1F6F5C",p:"Set de 5 bandas de resistencia",m:"contra entrega",h:2625,f:[KA,RE,TH]}
 };
 var k=(new URLSearchParams(location.search).get("t")||"").toLowerCase(), x=T[k];
 if(!x){location.replace("index.html#catalogo");return;}
@@ -76,7 +77,7 @@ var lead=document.getElementById("lead");
 lead.textContent="Esta es una captura de la tienda real, tal como la ve un cliente en el celular. Producto de ejemplo: "+x.p+". Modelo: "+x.m+".";
 var ul=document.getElementById("feat");
 x.f.forEach(function(a){var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=a[0];s.textContent=a[1];li.appendChild(b);li.appendChild(s);ul.appendChild(li);});
-var im=document.getElementById("shot"); im.src=C+"hd-pdp-"+k+".webp"; im.height=x.h; im.alt="Página de producto de la tienda "+x.n+" en un celular";
+var im=document.getElementById("shot"); im.src=C+"hd-pdp-"+k+(x.v||"")+".webp"; im.height=x.h; im.alt="Página de producto de la tienda "+x.n+" en un celular";
 })();
 </script>
 </body>
