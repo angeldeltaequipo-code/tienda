@@ -478,6 +478,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     if(more){more.style.display="";const ml=more.querySelector("a");if(ml)ml.href=x.full?"/producto-beauty.html":"/producto.html?t="+x.k;}
     tb.forEach((b,k)=>{b.setAttribute("aria-pressed",k===i); b.classList.remove("run");});
   }
+  document.querySelectorAll("#grid .sc:not(.ask) .cbt").forEach(function(c){var b=c.querySelector(".pick"),x=b&&S.find(function(e){return e.n===b.dataset.t});if(!x)return;var l=document.createElement("a");l.className="see";l.href=x.full?"/producto-beauty.html":"/producto.html?t="+x.k;l.textContent="Ver la tienda completa \u2192";l.setAttribute("aria-label","Ver la tienda "+x.n+" completa");c.appendChild(l);});
   function go(i){
     i=(i+S.length)%S.length; if(i===cur) return;
     if(RM){paint(i); return;}
@@ -516,6 +517,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
 @keyframes dot3{0%{background:#c9ccd1}66.6%{background:var(--c)}}
 .sc.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 24px 40px -28px rgba(20,20,30,.45)}
 .sc.sel .st{background:var(--c);color:#fff;box-shadow:none}
+.cbt a.see{min-height:0;padding:4px 0 0;border-radius:0;justify-content:flex-start;justify-self:start;font-size:14px;font-weight:700;color:#17181a;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.cbt a.see:hover{color:var(--c)}
 .sc.sel .pick{background:var(--c)}
 @media(prefers-reduced-motion:reduce){.sc__top--3d .mini__scr img.roll2{animation:none}.sc__top--3d .mini__scr img.sh,.shdots i{animation:none}}
 </style>
