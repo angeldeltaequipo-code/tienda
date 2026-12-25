@@ -32,6 +32,7 @@ ul.feat span{color:var(--mute);font-size:14px}
 .screen{border-radius:32px;overflow:hidden;background:#fff;height:min(820px,calc(100vh - 60px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .screen img{display:block;width:100%;height:auto}
 .shp{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;background:#fff}.shp img{width:22px;height:22px;display:block}
+.end{position:relative;margin-top:-90px;padding:110px 22px 30px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 90px)}.end__t{font-weight:800;font-size:19px;line-height:1.2;margin:0 0 6px}.end__d{color:var(--mute);font-size:14px;margin:0 0 16px}.end .btn{width:100%}
 .hint{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}.info{position:static}.phone{max-width:420px;margin:0 auto}.screen{height:auto;max-height:none;overflow:visible}}
 </style>
@@ -49,8 +50,8 @@ ul.feat span{color:var(--mute);font-size:14px}
 <p class="note">El nombre, el logo, los textos y los precios se cambian por los tuyos. Las ventas dependen de tu producto, tu oferta y tu publicidad.</p>
 </section>
 <figure style="margin:0">
-<div class="phone"><div class="screen" tabindex="0" aria-label="Captura de la página de producto, se puede desplazar"><img id="shot" alt="" width="346" height="2687"></div></div>
-<figcaption class="hint">Desliza dentro del teléfono para ver la página</figcaption>
+<div class="phone"><div class="screen" tabindex="0" aria-label="Captura de la página de producto, se puede desplazar"><img id="shot" alt="" width="346" height="2687"><div class="end"><p class="end__t">Hasta aquí llega la vista previa</p><p class="end__d">La tienda completa, con todas sus secciones, la ves cuando la reclamas.</p><a class="btn" id="cta2" href="index.html#catalogo">Reclamar esta tienda</a></div></div></div>
+<figcaption class="hint">Vista previa: desliza dentro del teléfono</figcaption>
 </figure>
 </main>
 <script>
@@ -82,9 +83,10 @@ document.title=x.n+" · página de producto real";
 document.getElementById("eb").textContent=x.sub;
 document.getElementById("h1").textContent=x.n+": así se ve la página de producto";
 var lead=document.getElementById("lead");
-lead.textContent="Esta es una captura de la tienda real, tal como la ve un cliente en el celular. Producto de ejemplo: "+x.p+". Modelo: "+x.m+".";
+lead.textContent="Esta es una vista previa de la tienda real, tal como la ve un cliente en el celular. Producto de ejemplo: "+x.p+". Modelo: "+x.m+".";
 var ul=document.getElementById("feat");
 x.f.forEach(function(a){var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=a[0];s.textContent=a[1];li.appendChild(b);li.appendChild(s);ul.appendChild(li);});
+var u="index.html?marca="+encodeURIComponent(x.n)+"#catalogo";document.getElementById("cta").href=u;document.getElementById("cta2").href=u;
 var im=document.getElementById("shot"); im.src=C+"hd-pdp-"+k+(x.v||"")+".webp"; im.height=x.h; im.alt="Página de producto de la tienda "+x.n+" en un celular";
 })();
 </script>
