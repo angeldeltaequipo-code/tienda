@@ -469,5 +469,43 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   if("IntersectionObserver" in window){new IntersectionObserver(es=>{hold=!es[0].isIntersecting; run();},{threshold:.25}).observe(show);} else run();
 })();
 </script>
+<style>
+.sc__top--3d{overflow:hidden}
+.mini--l,.mini--r{width:38%;top:17%;z-index:0;opacity:.97}
+.mini--l{left:21%;margin-left:-19%;transform:translateZ(-70px) rotateY(26deg) rotateX(7deg) rotateZ(-4deg)}
+.mini--r{left:79%;margin-left:-19%;transform:translateZ(-70px) rotateY(-32deg) rotateX(7deg) rotateZ(5deg)}
+.mini--l .mini__scr,.mini--r .mini__scr{height:250px;padding-top:15px}
+.mini:not(.mini--l):not(.mini--r){z-index:2}
+@keyframes roll3{0%,3%{transform:translateY(0)}97%,100%{transform:translateY(calc(-100% + 235px))}}
+.roll3{animation:roll3 70s linear infinite alternate}.mini--r .roll3{animation-delay:-34s}
+.sc:hover .mini--l{transform:translateZ(-50px) rotateY(18deg) rotateX(4deg) rotateZ(-3deg) translateX(-4px)}
+.sc:hover .mini--r{transform:translateZ(-50px) rotateY(-22deg) rotateX(4deg) rotateZ(4deg) translateX(4px)}
+.sc.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 24px 40px -28px rgba(20,20,30,.45)}
+.sc.sel .st{background:var(--c);color:#fff;box-shadow:none}
+.sc.sel .pick{background:var(--c)}
+@media(max-width:520px){.mini--l{left:18%}.mini--r{left:82%}}
+@media(prefers-reduced-motion:reduce){.roll3{animation:none}}
+</style>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll("#grid .sc:not(.ask)"));
+  cards.forEach(function(c){
+    var top=c.querySelector(".sc__top--3d"),m=top&&top.querySelector(".mini"),im=m&&m.querySelector("img");if(!im)return;
+    var src=im.getAttribute("src"),p=src.indexOf("hd-big-")>-1?src.replace("hd-big-","hd-pdp-"):"muestras/pdp-beauty-s.webp?v=4";
+    if(p.indexOf("hd-pdp-trozza-2")<0&&p.indexOf("hd-pdp-trozza")>-1)p=p.replace("hd-pdp-trozza","hd-pdp-trozza-2");
+    ["l","r"].forEach(function(s){var d=document.createElement("div");d.className="mini mini--"+s;d.setAttribute("aria-hidden","true");
+      d.innerHTML='<div class="mini__scr"><img class="roll3" src="'+p+'" alt="" loading="lazy" width="346" height="2626"></div>';top.insertBefore(d,m);});
+  });
+  function marca(n,guardar){
+    cards.forEach(function(c){var b=c.querySelector(".pick"),st=c.querySelector(".st"),on=b&&b.dataset.t===n;
+      c.classList.toggle("sel",!!on);if(st)st.textContent=on?"★ Reclamada":"Lista";if(b)b.textContent=on?"★ Tu tienda · completar datos":"Quiero esta tienda";});
+    var el=document.getElementById("elegida");if(el&&n&&cards.some(function(c){return c.classList.contains("sel")})){el.textContent="★ Reclamaste la tienda "+n+". Deja tu correo y armamos tu copia.";el.hidden=false;}
+    if(guardar){try{localStorage.setItem("okTienda",n)}catch(e){}}
+  }
+  cards.forEach(function(c){var b=c.querySelector(".pick");if(b)b.addEventListener("click",function(){marca(b.dataset.t,true)})});
+  var f=document.getElementById("f");if(f)f.addEventListener("submit",function(){try{localStorage.removeItem("okTienda")}catch(e){}});
+  try{var g=localStorage.getItem("okTienda");if(g)marca(g,false)}catch(e){}
+})();
+</script>
 </body>
 </html>
