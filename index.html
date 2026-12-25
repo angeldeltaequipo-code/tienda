@@ -528,7 +528,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   function marca(n,guardar){
     cards.forEach(function(c){var b=c.querySelector(".pick"),st=c.querySelector(".st"),on=b&&b.dataset.t===n;
       c.classList.toggle("sel",!!on);if(st)st.textContent=on?"★ Reclamada":"Lista";if(b)b.textContent=on?"★ Tu tienda · completar datos":"Quiero esta tienda";});
-    var el=document.getElementById("elegida");if(el&&n&&cards.some(function(c){return c.classList.contains("sel")})){el.textContent="★ Reclamaste la tienda "+n+". Deja tu correo y armamos tu copia.";el.hidden=false;}
+    var el=document.getElementById("elegida");if(el&&n&&cards.some(function(c){return c.classList.contains("sel")})){el.textContent="★ Reclamaste la tienda "+n+". Déjanos tu correo y Shopify te envía tu tienda.";el.hidden=false;}
     if(guardar){try{localStorage.setItem("okTienda",n)}catch(e){}}
   }
   cards.forEach(function(c){var b=c.querySelector(".pick");if(b)b.addEventListener("click",function(){marca(b.dataset.t,true)})});
