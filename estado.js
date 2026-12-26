@@ -1,1 +1,1 @@
-window.OK_ESTADO={reclamadas:[],exhibicion:["Lumière"]};
+window.OK_ESTADO={reclamadas:["Plegga","Onda"],exhibicion:["Lumière"]};
