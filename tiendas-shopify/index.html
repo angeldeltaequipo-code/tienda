@@ -194,6 +194,9 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
           </select>
         </label>
       </div>
+      <label>¿Qué tienda quieres?
+        <select id="tsel" required><option value="">Elige una tienda</option></select>
+      </label>
       <label>¿Qué quieres vender?
         <input id="vende" type="text" placeholder="Ej.: velas, ropa, café, accesorios">
       </label>
@@ -422,7 +425,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     fc.addEventListener("click",e=>{ const b=e.target.closest("button[data-f]"); if(!b)return; fm=b.dataset.f; fc.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); filtra(); }); }
     { const sb=document.getElementById("scenes"), im=document.getElementById("shot"), cp=document.getElementById("shotc"); sb.addEventListener("click",e=>{ const b=e.target.closest("button[data-src]"); if(!b)return; sb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); im.style.animation="none"; im.src=b.dataset.src; im.height=b.dataset.h; im.style.setProperty("--d",b.dataset.d); cp.textContent=b.dataset.c; void im.offsetWidth; im.style.animation=""; }); }
   document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
-    tienda = b.dataset.t; auto = false; clearInterval(timer); pg.classList.add("off");
+    tienda = b.dataset.t; if (window.okSel) window.okSel(tienda); auto = false; clearInterval(timer); pg.classList.add("off");
     if (b.dataset.s !== estilo) cambiar(b.dataset.s);
     const el = document.getElementById("elegida"); el.textContent = "Tienda elegida: " + tienda + " ✓"; el.hidden = false;
     document.getElementById("f").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
@@ -433,8 +436,9 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   const f = $("f");
   f.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim(), estilo: estilo, tienda: tienda };
+    const d = { email: $("email").value.trim(), nombre: $("nombre").value.trim(), pais: $("pais").value, vende: $("vende").value.trim(), estilo: estilo, tienda: $("tsel").value };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { $("err").textContent = "Escribe un correo válido."; $("email").focus(); return; }
+    if (!d.tienda) { $("err").textContent = "Elige una tienda de la lista. Si aún no sabes, marca «Ayúdame a elegir»."; $("tsel").focus(); return; }
     $("err").textContent = "";
     let saved = false; const sb = f.querySelector("button[type=submit]"); if (sb.disabled) return; sb.disabled = true;
     if (CFG.googleForm) {
@@ -445,7 +449,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     sb.disabled = false;
     const msg = "Hola Angel, quiero mi tienda Shopify. Nombre: " + (d.nombre || "-") + ". País: " + d.pais + ". Vendo: " + (d.vende || "-") + ". Estilo: " + d.estilo + (d.tienda ? ". Tienda elegida: " + d.tienda : "") + ". Correo: " + d.email;
     $("wa").href = "https://wa.me/56922114815?text=" + encodeURIComponent(msg);
-    $("dh").textContent = d.tienda && !/^(Tienda a pedido|Diseño de)/.test(d.tienda) ? "¡Tienda " + d.tienda + " reclamada con éxito!" : "¡Pedido recibido!";
+    $("dh").textContent = d.tienda && !/^(Tienda a pedido|Diseño de|Ayúdame a elegir)/.test(d.tienda) ? "¡Tienda " + d.tienda + " reclamada con éxito!" : "¡Pedido recibido!";
     $("dp").textContent = "La entrego a " + d.email + " en cuanto confirmes. Quedan 3 pasos:";
     f.style.display = "none";
     $("done").style.display = "grid";
@@ -732,5 +736,19 @@ footer p{margin:0;max-width:60em}footer a{font-weight:600}
 <a class="okhelp" href="https://wa.me/56922114815?text=Hola%20Angel%2C%20tengo%20una%20duda%20sobre%20las%20tiendas" target="_blank" rel="noopener" aria-label="¿Necesitas ayuda? Escribir a Angel por WhatsApp"><img src="https://cdn.shopify.com/s/files/1/0790/3736/6428/files/soporte-angel-ok.webp" alt="" width="46" height="46"><span>¿Necesitas ayuda?</span></a>
 <style>.okhelp{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:99px;background:#121c2d;color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;box-shadow:0 12px 30px rgba(10,16,28,.3);transition:transform .15s}.okhelp img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:block;object-fit:cover;background:#4f9bea}.okhelp:hover{transform:translateY(-2px)}.okhelp:focus-visible{outline:3px solid #7db4ff;outline-offset:3px}@media(max-width:640px){.okhelp{right:12px;bottom:12px;font-size:14px;padding:5px 16px 5px 5px}.okhelp img{width:40px;height:40px}}@media print{.okhelp{display:none}}</style>
 <script src="/medir.js?v=1" defer></script>
+<script>
+(function(){var s=document.getElementById("tsel");if(!s)return;
+  function add(p,v,t){var o=document.createElement("option");o.value=v;o.textContent=t;p.appendChild(o)}
+  add(s,"Ayúdame a elegir","No sé todavía, ayúdame a elegir");
+  var G={};[].forEach.call(document.querySelectorAll("#grid .sc:not(.ask):not(.taken):not(.expo)"),function(c){
+    var b=c.querySelector(".pick"),p=c.querySelector("h3");if(!b||!p)return;
+    var g=/ · Chile/.test(c.textContent)?"Para Chile":/ · México/.test(c.textContent)?"Para México":"Más tiendas";
+    if(!G[g]){G[g]=document.createElement("optgroup");G[g].label=g}
+    add(G[g],b.dataset.t,b.dataset.t+" · "+p.textContent.trim())});
+  ["Para Chile","Para México","Más tiendas"].forEach(function(g){if(G[g])s.appendChild(G[g])});
+  window.okSel=function(v){if(![].some.call(s.options,function(o){return o.value===v}))add(s,v,v);s.value=v};
+  try{var v=localStorage.getItem("okTienda");if(v)window.okSel(v)}catch(e){}
+})();
+</script>
 </body>
 </html>
