@@ -181,6 +181,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     <p class="claim__t">Reclama tu tienda</p>
     <p class="claim__s">Deja tu correo y el acceso te llega directo desde Shopify.</p>
     <form id="f" novalidate>
+      <p class="elegida" id="elegida" hidden></p>
       <label>Tu correo
         <input id="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
       </label>
@@ -200,7 +201,6 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       <label>¿Qué quieres vender?
         <input id="vende" type="text" placeholder="Ej.: velas, ropa, café, accesorios">
       </label>
-      <p class="elegida" id="elegida" hidden></p>
       <p class="err" id="err" role="alert"></p>
       <button type="submit">Quiero mi tienda</button>
       <p class="fine">Usaré tus datos solo para crear y enviarte tu tienda. Sin spam.</p>
@@ -625,8 +625,8 @@ footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   });
   function marca(n,guardar){
     cards.forEach(function(c){var b=c.querySelector(".pick"),st=c.querySelector(".st"),on=b&&b.dataset.t===n;if(c.classList.contains("taken")||c.classList.contains("expo"))return;
-      c.classList.toggle("sel",!!on);if(st)st.textContent=on?"★ La reclamaste":"Disponible";if(b)b.textContent=on?"★ Tu tienda · completar datos":"Quiero esta tienda";});
-    var el=document.getElementById("elegida");if(el&&n&&cards.some(function(c){return c.classList.contains("sel")})){el.textContent="★ Reclamaste la tienda "+n+". Déjanos tu correo y Shopify te envía tu tienda.";el.hidden=false;}
+      c.classList.toggle("sel",!!on);if(st)st.textContent=on?"★ Elegida":"Disponible";if(b)b.textContent=on?"★ Tu tienda · completar datos":"Quiero esta tienda";});
+    var el=document.getElementById("elegida");if(el&&n&&cards.some(function(c){return c.classList.contains("sel")})){el.textContent="Elegiste "+n+". Falta un paso: deja tu correo y toca «Quiero mi tienda».";el.hidden=false;}
     if(guardar){try{localStorage.setItem("okTienda",n)}catch(e){}}
   }
   cards.forEach(function(c){var b=c.querySelector(".pick");if(b)b.addEventListener("click",function(){marca(b.dataset.t,true)})});
@@ -749,6 +749,9 @@ footer p{margin:0;max-width:60em}footer a{font-weight:600}
   window.okSel=function(v){if(![].some.call(s.options,function(o){return o.value===v}))add(s,v,v);s.value=v};
   try{var v=localStorage.getItem("okTienda");if(v)window.okSel(v)}catch(e){}
 })();
+</script>
+<script>
+(function(){var f=document.getElementById("f"),h=document.querySelector(".okhelp");if(f&&h&&window.IntersectionObserver)new IntersectionObserver(function(e){var v=e[e.length-1].isIntersecting;h.style.opacity=v?"0":"";h.style.pointerEvents=v?"none":""},{rootMargin:"-25% 0px -25% 0px"}).observe(f)})();
 </script>
 </body>
 </html>
