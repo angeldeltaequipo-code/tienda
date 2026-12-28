@@ -791,5 +791,18 @@ footer p{margin:0;max-width:60em}footer a{font-weight:600}
   mover();if(q.addEventListener)q.addEventListener("change",mover);
 })();
 </script>
+<script>
+(function(){
+  var f=document.getElementById("reclamar");if(!f||!window.matchMedia("(max-width:860px)").matches)return;
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest(".pick"))return;
+    var libre=true,fin=function(){libre=false};
+    ["touchmove","wheel","input"].forEach(function(n){window.addEventListener(n,fin,{once:true,passive:true})});
+    [60,450,900,1500,2200].forEach(function(t){setTimeout(function(){
+      if(!libre)return;var y=f.getBoundingClientRect().top;
+      if(Math.abs(y-84)>30)f.scrollIntoView({behavior:"instant",block:"start"})},t)});
+  });
+})();
+</script>
 </body>
 </html>
